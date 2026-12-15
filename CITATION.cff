@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you cite the preprint, please use the information below."
+title: "Independence of the star-or-inflation alternative for ends of degree aleph_1"
+type: article
+authors:
+  - family-names: Fernandes
+    given-names: Gabriel
+date-released: 2026-12-15
+url: "https://github.com/gzfernandes/ends-of-degree-aleph-one"

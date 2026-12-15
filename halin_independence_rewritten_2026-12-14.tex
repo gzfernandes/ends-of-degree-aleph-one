@@ -1,0 +1,2197 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=29mm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Independence of the star-or-inflation alternative for ends of degree aleph-one},pdfauthor={Gabriel Fernandes}}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\treeht}{\operatorname{ht}}
+\newcommand{\pred}{\operatorname{pred}}
+\newcommand{\Infl}[1]{#1\mathbin{\#}\mathbb N}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\MA}{\mathsf{MA}_{\aleph_1}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\restrict}{\mathbin{\upharpoonright}}
+\title[The star-or-inflation alternative]{Independence of the star-or-inflation alternative\\for ends of degree $\aleph_1$}
+\author{Gabriel Fernandes}
+\address{Instituto de Ci\^encias Matem\'aticas e de Computa\c{c}\~ao -- ICMC,
+Universidade de S\~ao Paulo -- Campus de S\~ao Carlos,
+Avenida Trabalhador S\~ao-carlense, 400, Centro,
+13566-590 S\~ao Carlos, SP, Brazil}
+\email{fernandes@icmc.usp.br}
+\subjclass[2020]{Primary 05C63; Secondary 03E35, 03E05, 03E50}
+\keywords{Infinite graphs, end degree, stars of rays, ray inflations,
+Aronszajn trees, Jensen's diamond, Martin's axiom}
+\thanks{The author was supported in part by grant \#2025/09425-1,
+S\~ao Paulo Research Foundation (FAPESP)}
+\date{14 December 2026}
+\begin{document}
+\begin{abstract}
+Assuming ZFC is consistent, we prove the independence of the following
+assertion: every end of degree $\aleph_1$ contains an $\aleph_1$-star
+of rays or a subdivision of the ray inflation of a sparse graph on
+some $\omega_1$-tree. Under $\diamondsuit_{\omega_1}$ we construct a
+connected graph with exactly one end, of degree $\aleph_1$. The
+graph contains neither an $\aleph_1$-star of rays nor a subdivision
+of the ray inflation of any sparse graph on an $\omega_1$-tree.
+Under $\mathsf{MA}_{\aleph_1}$,
+every end of degree $\aleph_1$ without such a star contains a
+subdivision of the ray inflation of a sparse graph on a special
+Aronszajn tree. The sparse graph satisfies the finite boundary
+condition of Geschke, Kurkofka, Melcher and Pitz, and every ray of
+the subdivision belongs to the given end. The positive proof uses
+Martin's axiom for a $\sigma$-centered order.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Question~2 of Geschke, Kurkofka, Melcher and Pitz \cite{GKMP} asks
+whether every end of degree $\aleph_1$ contains an $\aleph_1$-star of
+rays or a subdivision of a ray inflation of an Aronszajn tree as in
+their Theorem~6.6. We consider the following more general assertion.
+\begin{quote}
+\noindent$(\Psi)$ For every graph $G$ and every end $\eps$ of $G$
+of degree $\aleph_1$, either $\eps$ contains an $\aleph_1$-star of rays,
+or there are an $\omega_1$-tree $T$ and a sparse $T$-graph $G_T$ such
+that $\eps$ contains a subdivision of $\Infl{G_T}$.
+\end{quote}
+Here ray inflation is as in Definition~\ref{d:def:inflation}.
+Let $\Phi$ denote the assertion in \cite[Question~2]{GKMP}.
+It is obtained from $\Psi$ by requiring, in the second alternative,
+that $T$ be a special Aronszajn tree and that $G_T$ satisfy
+\eqref{m:eq:star}, as in \cite[Theorem~6.6]{GKMP}.
+Thus
+\[
+ \mathsf{ZFC}\vdash(\Phi\Longrightarrow\Psi).
+\]
+We prove
+\[
+ \mathsf{ZFC}+\diamondsuit_{\omega_1}\vdash\neg\Psi,
+ \qquad
+ \mathsf{ZFC}+\mathsf{MA}_{\aleph_1}\vdash\Phi.
+\]
+The counterexample in Theorem~\ref{d:thm:main} excludes subdivisions of
+inflations over every $\omega_1$-tree. Theorem~\ref{m:thm:main} proves
+$\Phi$ under $\MA$, using the ray inflation of
+\cite[Definition~6.1]{GKMP}.
+Thus both $\Psi$ and $\Phi$ are independent of ZFC, assuming that
+ZFC is consistent.
+
+Aurichi, Fernandes and Magalh\~aes J\'unior study
+isomorphisms of entire ray inflations onto subdivisions
+\cite[Theorem~4.2]{AFM} and embeddings of unsubdivided inflations
+\cite[Corollary~5.6]{AFM}. The subgraph problem for subdivisions of the
+full inflations considered there appears in \cite[Conjecture~7.3]{AFM}.
+
+In the negative proof, diamond determines which ladder edges to
+retain at each limit level. The retained edges and the finite sets in
+\eqref{m:eq:star} make the lower neighborhood of each cone almost
+monochromatic in the predicted coloring. A subdivision would impose
+a coloring in which, on a club of levels, some cone has infinitely
+many lower neighbors of each color.
+
+For the positive result, we first construct countable layers of
+vertices. The components outside these layers and a fixed special
+Aronszajn tree determine the source tree. A condition specifies
+finitely many vertex images, ladder entries and replacement paths.
+For each node already used, extensions preserve the set of lower
+endpoints of ladder edges crossing it. This gives \eqref{m:eq:star}.
+
+\section{Definitions and a special Aronszajn tree}\label{sec:preliminaries}
+
+All graphs are undirected and simple. A path is a finite sequence
+of distinct vertices with consecutive vertices adjacent. We allow
+a path of length zero at a single vertex. A \emph{ray} is a one-way
+infinite path with distinct vertices. For $W\subseteq V(L)$ write
+$L[W]$ for the induced subgraph and $L-Z$ for $L[V(L)\setminus Z]$
+when $Z\subseteq V(L)$. An \emph{end} of $L$ is an equivalence class
+of rays, where two rays are equivalent if for every finite
+$Z\subseteq V(L)$ there is a component of $L-Z$ containing a tail of
+each. For an end $\eta$, write $K_L(\eta,Z)$ for the component that
+contains a tail of every ray in $\eta$. Such a component is unique
+because any two tails of a fixed ray intersect. An end has degree
+$\aleph_1$ if $\aleph_1$ is the maximum cardinality of a family of
+pairwise vertex-disjoint rays in the end. We use vertex disjointness
+throughout, and identify a path or ray with its vertex set in set
+operations. Write $[W]^{<\omega}$ for the set of finite subsets of $W$.
+For cardinals we use $\sup\varnothing=0$.
+For $D\subseteq V(L)$ and an $x$--$y$ path $P$, write
+\[
+ N_L(D)=\{v\in V(L)\setminus D:(\exists u\in D)\ uv\in E(L)\},
+ \qquad P^\circ=V(P)\setminus\{x,y\}.
+\]
+
+An \emph{$\aleph_1$-star of rays in $\eta$} consists of a center ray
+$R$ and leaf rays $R_i$, $i<\omega_1$, all pairwise disjoint and in
+$\eta$. For each $i$ there is an infinite family of pairwise disjoint
+$R_i$--$R$ paths. Each path has one endpoint on $R_i$ and one on $R$
+and meets the union of the rays only at those endpoints. Any common
+vertex of paths belonging to different leaves is an endpoint on $R$.
+In particular the subgraphs obtained from the leaves and their
+connecting paths by deleting $V(R)$ are pairwise disjoint.
+These geometric conditions define a star in a graph as well.
+Fix $i<\omega_1$ and a finite $Z\subseteq V(L)$. Choose tails
+$R'\subseteq R$ and $R'_i\subseteq R_i$ disjoint from $Z$. Put
+\[
+ F=Z\cup(V(R)\setminus V(R'))\cup(V(R_i)\setminus V(R'_i)).
+\]
+The set $F$ is finite. The paths for $R_i$ are pairwise disjoint, so
+only finitely many meet $F$. One of these paths avoids $F$ and joins
+$R'_i$ to $R'$. Thus the tails lie in one component of $L-Z$. This
+holds for every $i$ and every finite $Z$, so all rays of the star
+belong to the end of $R$.
+
+A \emph{subdivision} of a graph $A$ in $G$ consists of an injection
+$f:V(A)\to V(G)$ and, for each $ab\in E(A)$, a path of positive length
+in $G$ with endpoints $f(a)$ and $f(b)$. The interiors of distinct
+paths are disjoint and avoid $f[V(A)]$, the set of \emph{original
+vertices} of the subdivision. The subdivision is the subgraph with
+these original vertices and the vertices and edges of the chosen
+paths. An end of $G$ contains the subdivision if every ray of this
+subgraph belongs to the end in $G$.
+
+An \emph{order tree} is a partially ordered set $(T,\leq_T)$ with a
+least element, called the root, in which the strict predecessors of
+each $t\in T$ are well-ordered by $<_T$. Their order type is the height
+$\treeht_T(t)$. The height of $T$ is
+$\sup\{\treeht_T(t)+1:t\in T\}$. For an ordinal $\alpha$ write
+\[
+ T^\alpha=\{t:\treeht_T(t)=\alpha\},\qquad
+ T^{<\alpha}=\bigcup_{\beta<\alpha}T^\beta.
+\]
+For $\beta<\treeht_T(t)$, the predecessor in position $\beta$ has
+height $\beta$, since its own predecessors are precisely the nodes
+preceding it in the well-order below $t$. Denote this predecessor by
+$t\restrict\beta$, and set $t\restrict\treeht_T(t)=t$. If
+$\treeht_T(t)=\gamma+1$, write $\pred(t)=t\restrict\gamma$ for its
+immediate predecessor. A \emph{limit node} has nonzero limit height.
+An \emph{$\omega_1$-tree} has height $\omega_1$ and countable levels.
+For every $\alpha<\omega_1$ such a tree has a node of height
+$\alpha$, since any node above level $\alpha$ has an ancestor
+there. An $\omega_1$-tree is \emph{Aronszajn} if every chain is countable,
+and \emph{special} if some $h:T\to\omega$ is injective on each chain.
+Such an injection on each chain proves that a special tree is Aronszajn.
+
+\begin{definition}[{\cite[Definition~6.1]{GKMP}}]\label{d:def:inflation}
+Let $T$ be an $\omega_1$-tree. A \emph{sparse $T$-graph} $G_T$ has
+vertex set $T$. At each successor node $t$, put in the edge
+$t\pred(t)$. At each limit node $t$, take a strictly increasing
+sequence of predecessors
+\[
+ \ell_0(t)<_T \ell_1(t)<_T\cdots<_T t
+\]
+cofinal below $t$, meaning that every $v<_T t$ satisfies
+$v\le_T \ell_n(t)$ for some $n<\omega$. This sequence is the
+\emph{ladder} at $t$. Put in the edges $t\ell_n(t)$ for all
+$n<\omega$. The predecessor edges and the ladder edges are the
+entire edge set of $G_T$.
+
+The \emph{ray inflation} $\Infl{G_T}$ has vertex set $T\times\omega$,
+where $\mathbb N=\omega=\{0,1,2,\ldots\}$. For every $n<\omega$, its
+edge set contains the following edges, which together exhaust it.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The horizontal edges $(t,n)(t,n+1)$ for every $t\in T$.
+\item The successor edges $(t,n)(\pred(t),n)$ for every successor $t$.
+\item The ladder edges $(t,n)(\ell_n(t),n)$ for every limit node $t$.
+\end{enumerate}
+The horizontal edges at $t$ form the \emph{horizontal ray} $R_t$.
+In (3) the index $n$ denotes the position of $\ell_n(t)$ in the
+increasing enumeration of the ladder at $t$. Both endpoints of
+the corresponding edge have second coordinate $n$.
+\end{definition}
+
+The additional condition on the sparse graph used in
+\cite[Proposition~6.4 and Theorem~6.6]{GKMP} is
+\begin{equation}\tag{$\star$}\label{m:eq:star}
+\forall v\in T\ \exists F_v\in[\{a\in T:a<_T v\}]^{<\omega}\quad
+ \forall a,s\in T:\quad
+ (a<_T v<_T s\ \wedge\ as\in E(G_T))\ \Longrightarrow\ a\in F_v.
+\end{equation}
+Thus $F_v$ must work simultaneously for all nodes $s$ strictly
+above $v$. The choice of the ladders enters the condition only
+through the edges of $G_T$.
+
+\begin{lemma}\label{lem:aux-tree}
+There is an $\omega_1$-tree $U$ and a map $h_U:U\to\omega$ injective on
+every chain. Every node of $U$ has an extension at every higher level.
+In particular $U$ is a special Aronszajn tree.
+\end{lemma}
+
+\begin{proof}
+For each $\alpha<\omega_1$ we construct a countable set $U^\alpha$
+of strictly increasing sequences with domain $\alpha+1$ and values
+in $\mathbb Q$. For a sequence $s$ with domain $\gamma+1$ let
+$\rho(s)=s(\gamma)$. We order the sequences by extension. At stage $\alpha$ we require
+\[
+ \forall t\in U^\alpha\ \forall\gamma<\alpha:\quad
+ \langle t(\xi):\xi\le\gamma\rangle\in U^\gamma,
+\]
+and
+\[
+ \forall s\in\bigcup_{\gamma<\alpha}U^\gamma\ 
+ \forall q\in\mathbb Q:\quad
+ \rho(s)<q\ \Longrightarrow\
+ \exists t\in U^\alpha\ (s\subseteq t\ \wedge\ \rho(t)<q).
+\]
+
+Set $U^0=\{\langle 0\rangle\}$. At $\alpha=\gamma+1$, put
+\[
+ U^{\gamma+1}=\{s\cup\{(\gamma+1,r)\}:s\in U^\gamma,\
+                    r\in\mathbb Q,\ \rho(s)<r\}.
+\]
+Hence $|U^{\gamma+1}|\le |U^\gamma\times\mathbb Q|\le\aleph_0$.
+For $t=s'\cup\{(\gamma+1,r)\}\in U^{\gamma+1}$, we have
+\[
+ \begin{aligned}
+ \langle t(\xi):\xi\le\gamma\rangle&=s'\in U^\gamma,\\
+ \langle t(\xi):\xi\le\delta\rangle
+ &=\langle s'(\xi):\xi\le\delta\rangle\in U^\delta
+ \quad(\delta<\gamma).
+ \end{aligned}
+\]
+Fix $s\in\bigcup_{\delta<\gamma+1}U^\delta$ and $q\in\mathbb Q$
+with $\rho(s)<q$. If $s\in U^\gamma$, put $s'=s$. Otherwise the
+inductive requirement at $\gamma$ gives $s'\in U^\gamma$ with
+\[
+ s\subseteq s',\qquad \rho(s')<q.
+\]
+Choose $r\in\mathbb Q$ with $\rho(s')<r<q$ and put
+\[
+ t=s'\cup\{(\gamma+1,r)\}\in U^{\gamma+1}.
+\]
+Then $s\subseteq t$ and $\rho(t)=r<q$.
+
+If $\alpha$ is a nonzero limit, fix a pair $(s,q)$ as above and a
+rational $r$ with $\rho(s)<r<q$. Take a strictly increasing
+sequence $(\beta_i)_{i<\omega}$ cofinal in $\alpha$, starting with the
+level $\beta_0$ of $s$. To obtain one, enumerate the ordinals below
+$\alpha$ as $(\eta_i)_{i<\omega}$ and put
+$\beta_{i+1}=\max\{\beta_i,\eta_i\}+1$. Each $\beta_{i+1}$ is below
+$\alpha$ because $\alpha$ is a limit, and $\eta_i<\beta_{i+1}$ gives
+cofinality. Start with $s_0=s$. Given $s_i\in U^{\beta_i}$ with $\rho(s_i)<r$, the inductive
+requirement at $\beta_{i+1}$ gives
+\[
+ s_{i+1}\in U^{\beta_{i+1}},\qquad
+ s_i\subseteq s_{i+1},\qquad \rho(s_{i+1})<r.
+\]
+
+The sequences satisfy
+\[
+ s_i\subseteq s_{i+1},\qquad
+ \bigcup_{i<\omega}\dom(s_i)=\alpha,\qquad
+ \rho(s_i)<r\quad(i<\omega).
+\]
+Hence $s_*=\bigcup_{i<\omega}s_i$ is a function with domain $\alpha$.
+If $\xi<\zeta<\alpha$, choose $i$ with $\zeta\le\beta_i$. Then
+\[
+ s_*(\xi)=s_i(\xi)<s_i(\zeta)=s_*(\zeta)\le\rho(s_i)<r.
+\]
+Put $t=s_*\cup\{(\alpha,r)\}$. Thus $t$ is strictly increasing,
+extends $s$, and satisfies $\rho(t)=r<q$. For $\gamma<\alpha$, choose $i$ with $\gamma\le\beta_i$. Then
+\[
+ \langle t(\xi):\xi\le\gamma\rangle
+ =\langle s_i(\xi):\xi\le\gamma\rangle\in U^\gamma,
+\]
+where the equality also holds when $\gamma=\beta_i$. Put one such $t$
+in $U^\alpha$ for each pair $(s,q)$. Then
+\[
+ |U^\alpha|\le |\mathbb Q|\cdot
+       \left|\bigcup_{\gamma<\alpha}U^\gamma\right|
+ \le\aleph_0\cdot|\alpha|\cdot\aleph_0\le\aleph_0.
+\]
+
+Put $U=\bigcup_{\alpha<\omega_1}U^\alpha$. For $t\in U^\alpha$,
+\[
+ \{s:s<_U t\}
+ =\{\langle t(\xi):\xi\le\gamma\rangle:\gamma<\alpha\},
+ \qquad \treeht_U(t)=\alpha.
+\]
+The extension requirement holds at every higher level. Applied to
+the root, it gives $U^\alpha\ne\varnothing$ for every $\alpha<\omega_1$.
+Fix an injection $j:\mathbb Q\to\omega$ and put $h_U(s)=j(\rho(s))$.
+Then
+\[
+ s<_U t\quad\Longrightarrow\quad \rho(s)<\rho(t)
+ \quad\Longrightarrow\quad h_U(s)\ne h_U(t).
+\]
+Thus $h_U$ is injective on every chain.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\section{A counterexample under diamond}\label{d:sec:statement}\label{d:sec:cones}\label{d:sec:prediction}\label{d:sec:construction}\label{d:sec:subdivision}
+
+\begin{theorem}\label{d:thm:main}
+Assume $\diamondsuit_{\omega_1}$. There is a connected graph $H$ on
+$\aleph_1$ vertices with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $H$ has exactly one end, and its degree is $\aleph_1$.
+\item $H$ contains no $\aleph_1$-star of rays.
+\item For every $\omega_1$-tree $S$ and every sparse $S$-graph $G_S$,
+no subgraph of $H$ is isomorphic to a subdivision of $\Infl{G_S}$.
+\end{enumerate}
+\end{theorem}
+
+The vertices of $H$ will come from a fixed special Aronszajn tree $T$.
+The tree $S$ in (iii) is the source tree of a proposed subdivision.
+The class of source trees includes trees with terminal nodes and
+trees with an uncountable branch.
+
+We first construct a sparse graph $G_0$ on $T$ whose ladders
+satisfy \eqref{m:eq:star}. For each $t\in T$ we seek a finite set
+$F_t\subseteq\{v:v<_T t\}$ such that
+\begin{equation}\label{d:eq:finite-crossing}
+ v<_T t<_T u\text{ and }vu\in E(G_0)\quad\Longrightarrow\quad v\in F_t.
+\end{equation}
+We use the minimum rule in \cite[Proposition~2.10(ii)]{AFM},
+as in the construction underlying \cite[Proposition~6.4]{GKMP}.
+
+Take $T$ and $h:T\to\omega$ as in Lemma~\ref{lem:aux-tree}. For a limit
+node $u$, let
+\[
+ L(u)=\{v<_T u:h(v)<h(w)\text{ whenever }v<_T w<_T u\}.
+\]
+Fix $x<_T u$. Since $x\in\{w:x\le_T w<_T u\}$, the set
+\[
+ \{h(w):x\le_T w<_T u\}\subseteq\omega
+\]
+has a minimum. Choose $v$ with
+\[
+ x\le_T v<_T u,\qquad
+ h(v)=\min\{h(w):x\le_T w<_T u\}.
+\]
+This $v$ is unique because $h$ is injective on the predecessors of
+$u$. If $v<_T w<_T u$, then $h(v)<h(w)$. Thus $v\in L(u)$ and
+$x\le_T v$. Hence $L(u)$ is cofinal below $u$. It is infinite: a
+finite cofinal subset would have a greatest element, while the
+predecessor order of a limit node has no greatest element.
+
+For $v,w\in L(u)$, the predecessors of $u$ are linearly ordered, and
+\[
+ v<_T w\quad\Longleftrightarrow\quad h(v)<h(w).
+\]
+The forward implication is the definition of $L(u)$. The reverse
+implication follows from the forward one after interchanging $v,w$.
+Enumerate the infinite set $h[L(u)]\subseteq\omega$ in increasing
+order. Its inverse images give an enumeration
+\[
+ \ell_0(u)<_T\ell_1(u)<_T\cdots
+\]
+of $L(u)$, and this sequence is cofinal below $u$. Equivalently, the first entry minimizes
+$h$ among all predecessors of $u$, and each subsequent entry
+minimizes $h$ on the interval strictly between the preceding entry
+and $u$. Each such minimum is in $L(u)$, and an earlier node in
+the interval would have a later node with smaller $h$-value,
+contrary to membership in $L(u)$.
+
+Let $G_0$ have these ladders at limit nodes and the edge to the immediate
+predecessor at each successor node. Then $G_0$ is a sparse $T$-graph.
+Suppose $\ell_k(u)=v<_T t<_T u$. Then
+\[
+ \{h(\ell_i(u)):i<k\}\subseteq\{j<\omega:j<h(v)\},\qquad
+ |\{h(\ell_i(u)):i<k\}|=k.
+\]
+Also $h(v)<h(t)$ by the definition of $L(u)$. Thus
+\begin{equation}\label{d:eq:label}
+ k\le h(v)<h(t).
+\end{equation}
+Put
+\[
+ F_t=\{v<_T t:h(v)<h(t)\}.
+\]
+The restriction of $h$ to $F_t$ is an injection into
+$\{j<\omega:j<h(t)\}$. Therefore
+\[
+ |F_t|\le h(t)<\omega.
+\]
+If $v<_T t<_T u$ and $vu$ is an edge, it is a ladder edge
+since a predecessor edge has consecutive endpoints in the tree
+order. Thus $v\in F_t$ by \eqref{d:eq:label}, and $G_0$ satisfies
+\eqref{d:eq:finite-crossing}. Write $I_0=\Infl{G_0}$ and
+$V=T\times\omega$.
+
+For $\alpha<\omega_1$ let $X_\alpha=T^{<\alpha}\times\omega$. We have
+\[
+ |X_\alpha|=\left|\left(\bigcup_{\beta<\alpha}T^\beta\right)\times\omega\right|
+ \le|\alpha|\cdot\aleph_0\cdot\aleph_0\le\aleph_0.
+\]
+For $t\in T^\alpha$ write
+\[
+ Y_t=\{(u,k)\in V:t\le_T u\}.
+\]
+The set $Y_t$ is the \emph{cone} at $t$ and includes the horizontal
+ray $R_t$. For a graph $L$ on $V$ and $W\subseteq V\setminus X_\alpha$,
+write
+\[
+ \partial_\alpha^L W
+   =\{x\in X_\alpha:\text{some }y\in W\text{ satisfies }xy\in E(L)\}.
+\]
+We call $\partial_\alpha^L W$ the lower boundary of $W$ at level
+$\alpha$. The following two properties of the cones are adapted
+from \cite[Lemmas~6.3 and~6.5]{GKMP} to spanning subgraphs of $I_0$.
+
+\begin{lemma}\label{d:lem:finite-boundary}
+Let $\alpha<\omega_1$ and let $L$ be any spanning subgraph of $I_0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every nonempty connected subgraph of $L-X_\alpha$ lies in a unique
+$Y_t$ with $t\in T^\alpha$.
+\item For each $t\in T^\alpha$, the set
+\[
+ E_t=\{(v,k):v<_T t,\ k\le h(v)<h(t)\}
+\]
+is finite, and $\partial_\alpha^L(Y_t\setminus R_t)\subseteq E_t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each $(u,k)\in V\setminus X_\alpha$ belongs to the unique cone
+$Y_{u\restrict\alpha}$. If $(u,k)$ and $(v,j)$ are adjacent in $L-X_\alpha$, then
+Definition~\ref{d:def:inflation} gives comparable first coordinates.
+Both heights are at least $\alpha$, so
+\[
+ u\restrict\alpha=v\restrict\alpha.
+\]
+Thus $(u,k)\mapsto u\restrict\alpha$ is constant on every connected
+subgraph of $L-X_\alpha$. The cones at level $\alpha$ are pairwise
+disjoint, which proves (i).
+
+For (ii), the first coordinate of every vertex of $E_t$ is in $F_t$.
+Moreover,
+\[
+ \begin{aligned}
+ E_t&=\bigcup_{v\in F_t}\bigl(\{v\}\times\{0,\ldots,h(v)\}\bigr)
+       \subseteq F_t\times\{k<\omega:k<h(t)\},\\
+ |E_t|&\le|F_t|\cdot h(t)\le h(t)^2<\omega.
+ \end{aligned}
+\]
+Consider an edge of $L$ from $(u,k)\in Y_t\setminus R_t$ to
+$(v,j)\in X_\alpha$. The definition of $Y_t\setminus R_t$ gives $t<_T u$, while
+$(v,j)\in X_\alpha$ gives
+\[
+ \treeht_T(v)<\alpha=\treeht_T(t)<\treeht_T(u).
+\]
+The first coordinates $u,v$ are comparable, hence
+\[
+ v<_T t<_T u.
+\]
+By the definition of the inflation,
+an edge with an intermediate tree node must be a ladder edge, so
+$j=k$ and $v=\ell_k(u)$. Equation~\eqref{d:eq:label} gives
+$k\le h(v)<h(t)$. Therefore $(v,j)\in E_t$.
+\end{proof}
+
+\begin{lemma}\label{d:lem:no-star}
+No spanning subgraph of $I_0$ contains an $\aleph_1$-star of rays.
+\end{lemma}
+\begin{proof}
+Suppose that a spanning subgraph $L$ of $I_0$ contains such a star
+with center $R$, leaves $R_i$ for $i<\omega_1$ and a family
+$\mathcal P_i$ of connecting paths for each leaf $R_i$. For each $i$, let $D_i$ be the subgraph formed by $R_i$ and the paths
+in $\mathcal P_i$ after their endpoints on $R$ are deleted. Thus
+\[
+ V(D_i)=V(R_i)\cup\bigcup_{P\in\mathcal P_i}(V(P)\setminus V(R)).
+\]
+Each remaining
+path segment meets $R_i$, even for a path of length one whose
+only remaining vertex is on $R_i$. Thus $D_i$ is connected. The
+subgraphs $D_i$ are pairwise disjoint by the definition of a star.
+For each $P\in\mathcal P_i$, let $r_P$ be its endpoint on $R$.
+The edge of $P$ incident with $r_P$ joins $D_i$ to $r_P$. Since
+the paths in $\mathcal P_i$ are pairwise disjoint,
+\[
+ \{r_P:P\in\mathcal P_i\}\subseteq N_L(D_i)\cap V(R),
+ \qquad |\{r_P:P\in\mathcal P_i\}|=\aleph_0.
+\]
+Thus $D_i$ has infinitely many neighbors on $R$.
+
+As in \cite[Theorem~6.6]{GKMP}, we take a cut above the center.
+Since $R$ is countable, the ordinal
+\[
+ \alpha=\sup\{\treeht_T(u)+1:(u,k)\in V(R)\}
+\]
+is countable and $V(R)\subseteq X_\alpha$. For each $i$ with $V(D_i)\cap X_{\alpha+1}\ne\varnothing$, choose
+\[
+ z_i\in V(D_i)\cap X_{\alpha+1}.
+\]
+The $D_i$ are pairwise disjoint. Thus $i\mapsto z_i$ is an injection
+into the countable set $X_{\alpha+1}$. Choose
+\[
+ i<\omega_1\quad\text{with}\quad V(D_i)\cap X_{\alpha+1}=\varnothing.
+\]
+Lemma~\ref{d:lem:finite-boundary}(i) at level $\alpha$ puts $D_i$ in
+some cone $Y_t$, and $V(D_i)$ misses $R_t\subseteq X_{\alpha+1}$.
+By part (ii),
+\[
+ N_L(D_i)\cap V(R)
+ \subseteq\partial_\alpha^L(Y_t\setminus R_t)
+ \subseteq E_t.
+\]
+This is impossible because $E_t$ is finite.
+\end{proof}
+
+A subset of $\omega_1$ is \emph{closed} if it contains the supremum
+of every strictly increasing $\omega$-sequence of its elements.
+Such suprema remain below $\omega_1$ because a countable union of
+countable ordinals is countable. A closed unbounded subset of
+$\omega_1$ is a \emph{club}, and a subset of $\omega_1$ is
+\emph{stationary} if it meets every club. We will use the following
+closure argument to compare levels in the two trees, as in
+\cite[Lemma~3.1]{AFM}.
+
+\begin{lemma}\label{d:lem:club}
+For each $\beta<\omega_1$ let $U_\beta$ be a countable subset of
+$\omega_1$. The nonzero limit ordinals $\alpha<\omega_1$ satisfying
+\[
+       U_\beta\subseteq\alpha\qquad\text{for every }\beta<\alpha
+\]
+form a club.
+\end{lemma}
+\begin{proof}
+Let $(\alpha_n)_{n<\omega}$ be a strictly increasing sequence
+of ordinals satisfying the displayed condition. Its supremum
+$\lambda$ is a nonzero countable limit. Given $\beta<\lambda$,
+choose $n$ with $\beta<\alpha_n$. Then
+$U_\beta\subseteq\alpha_n\subseteq\lambda$. This proves closedness.
+
+For unboundedness, fix $\gamma<\omega_1$ and start with
+$\alpha_0=\gamma+1$. Given $\alpha_n$, put
+\[
+ \alpha_{n+1}=\sup\left(\{\alpha_n\}\cup
+                 \bigcup_{\beta<\alpha_n}U_\beta\right)+1.
+\]
+The union is countable, so $\alpha_{n+1}<\omega_1$ and
+\[
+ \alpha_n<\alpha_{n+1},\qquad
+ U_\beta\subseteq\alpha_{n+1}\quad(\beta<\alpha_n).
+\]
+Put
+$\alpha=\sup_{n<\omega}\alpha_n$. Then $\alpha$ is a nonzero countable
+limit above $\gamma$. For each $\beta<\alpha$, choose $n<\omega$ with $\beta<\alpha_n$.
+Then
+\[
+ U_\beta\subseteq\alpha_{n+1}\subseteq\alpha.
+\]
+\end{proof}
+
+Fix a sequence $(A_\alpha^\diamondsuit)_{\alpha<\omega_1}$ witnessing
+$\diamondsuit_{\omega_1}$. Each $A_\alpha^\diamondsuit$ is a subset of
+$\alpha$, and for every $A\subseteq\omega_1$ the set
+$\{\alpha<\omega_1:A_\alpha^\diamondsuit=A\cap\alpha\}$ is stationary.
+There are $\aleph_1$ nonempty countable levels in $T$, so
+$|V|=|T\times\omega|=\aleph_1$. Fix a bijection $b:V\to\omega_1$.
+For each nonzero limit $\alpha<\omega_1$ define
+\begin{equation}\label{d:eq:predict}
+ d_\alpha\colon X_\alpha\longrightarrow\{0,1\},
+ \qquad
+ d_\alpha(x)=
+ \begin{cases}
+  1&\text{if }b(x)\in A_\alpha^\diamondsuit,\\
+  0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+At a limit node $t\in T^\alpha$, all lower endpoints of ladder
+edges with upper tree node $t$ belong to $X_\alpha$. We use
+$d_\alpha$ to choose an infinite set of them of one color. For
+$i\in\{0,1\}$ let
+\[
+ M_t^i=\{k<\omega:d_\alpha((\ell_k(t),k))=i\}.
+\]
+We have
+\[
+ M_t^0\cup M_t^1=\omega,\qquad M_t^0\cap M_t^1=\varnothing.
+\]
+Thus at least one of $M_t^0,M_t^1$ is infinite. Put
+\[
+ i_t=\min\{i\in\{0,1\}:|M_t^i|=\aleph_0\},
+ \qquad M_t=M_t^{i_t}.
+\]
+Define $H$ on $V$ to contain every horizontal edge
+and every successor edge of $I_0$ and, at each limit node $t$, exactly
+the ladder edges
+\begin{equation}\label{d:eq:retained}
+ (t,k)(\ell_k(t),k)\qquad(k\in M_t).
+\end{equation}
+Each retained edge uses its original index $k$ at both endpoints.
+Its lower tree node $\ell_k(t)$ refers to position $k$ in the ladder
+of $G_0$. The set $M_t$ is infinite and therefore unbounded in $\omega$.
+For every $v<_T t$, choose $j<\omega$ and $k\in M_t$ with
+\[
+ v\le_T\ell_j(t),\qquad j\le k.
+\]
+Then $v\le_T\ell_j(t)\le_T\ell_k(t)<_T t$. Thus
+$\{\ell_k(t):k\in M_t\}$ is cofinal below $t$.
+
+\begin{lemma}\label{d:lem:almost-monochromatic}
+For each nonzero limit $\alpha<\omega_1$ and $t\in T^\alpha$,
+\begin{equation}\label{d:eq:boundary}
+ \partial_\alpha^H Y_t
+ \ \subseteq\ E_t\ \cup\ \{(\ell_k(t),k):k\in M_t\}.
+\end{equation}
+In particular all but finitely many vertices of $\partial_\alpha^H Y_t$
+have color $i_t$ under $d_\alpha$.
+\end{lemma}
+\begin{proof}
+Let $x\in X_\alpha$ have a neighbor $y\in Y_t$ in $H$. For
+$y\in Y_t\setminus R_t$, Lemma~\ref{d:lem:finite-boundary}(ii) gives
+$x\in E_t$. If $y\in R_t$, then $y=(t,k)$ for some $k<\omega$. Since $t$ has
+limit height and $x\in X_\alpha$, the edge $xy$ must be a retained
+ladder edge. Hence
+\[
+ k\in M_t,\qquad x=(\ell_k(t),k),\qquad d_\alpha(x)=i_t.
+\]
+Therefore
+\[
+ \{x\in\partial_\alpha^H Y_t:d_\alpha(x)\ne i_t\}\subseteq E_t,
+ \qquad
+ \bigl|\{x\in\partial_\alpha^H Y_t:d_\alpha(x)\ne i_t\}\bigr|
+ \le |E_t|<\omega.
+\]
+\end{proof}
+
+To determine the ends of $H$ we use the horizontal tails, as in
+\cite[Lemma~6.2]{GKMP}. Their connectivity uses the unboundedness
+of each $M_t$ in the original coordinates.
+
+\begin{lemma}\label{d:lem:tails}
+For each $m<\omega$ the graph induced in $H$ by all $(t,k)$ with
+$k\ge m$ is connected.
+\end{lemma}
+\begin{proof}
+Fix $m<\omega$ and put $R_t^{\ge m}=\{(t,k):k\ge m\}$. In the
+induced graph each $R_t^{\ge m}$ is connected by horizontal edges.
+Let $K_m$ be the component containing $R_r^{\ge m}$, where $r$ is
+the root. If some tail is disjoint from $K_m$, choose a node $t$
+of least height with that property. If $t$ has successor height, then
+\[
+ (t,m)(\pred(t),m)\in E(H),\quad
+ (t,m)\in R_t^{\ge m},\quad (\pred(t),m)\in R_{\pred(t)}^{\ge m}.
+\]
+Otherwise $t$ has nonzero limit height since $t\ne r$. Choose
+$k\in M_t$ with $k\ge m$. By \eqref{d:eq:retained},
+\[
+ (t,k)(\ell_k(t),k)\in E(H),\quad
+ (t,k)\in R_t^{\ge m},\quad (\ell_k(t),k)\in R_{\ell_k(t)}^{\ge m}.
+\]
+In both cases the other tail has smaller tree height and lies in
+$K_m$ by the choice of $t$. Hence $K_m$ contains every $R_t^{\ge m}$. These tails
+exhaust the induced graph.
+\end{proof}
+
+\begin{proposition}\label{d:prop:end}
+The graph $H$ is connected and has exactly one end. This end has degree
+$\aleph_1$. The graph $H$ contains no $\aleph_1$-star of rays.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{d:lem:tails} with $m=0$ proves that $H$ is connected.
+For a finite $Z\subseteq V$, choose $m<\omega$ greater than every
+second coordinate in $Z$. Let $B$ be the finite set of first
+coordinates of vertices in $Z$. The graph on the vertices with
+second coordinate at least $m$ avoids $Z$ and is connected by
+Lemma~\ref{d:lem:tails}. Thus one component $K$ of $H-Z$ contains
+all tails $R_t^{\ge m}$. If $t\notin B$, then
+\[
+ V(R_t)\cap Z=\varnothing,\qquad
+ R_t^{\ge m}\subseteq V(K).
+\]
+Since $R_t$ is connected, $V(R_t)\subseteq V(K)$. Consequently
+\[
+ (V\setminus Z)\setminus V(K)
+ \ \subseteq\ \{(t,k):t\in B,\ k<m\}.
+\]
+Therefore
+\[
+ |V\setminus V(K)|\le |Z|+|B|m<\omega.
+\]
+Every ray has a tail disjoint from this finite set,
+so $K$ contains a tail of every ray. Since this holds for every
+finite $Z$, all rays of $H$ lie in one end. The horizontal rays satisfy
+\[
+ |\{R_t:t\in T\}|=|T|=\aleph_1,
+ \qquad V(R_t)\cap V(R_u)=\varnothing\quad(t\ne u).
+\]
+If $\mathcal R$ is any family of pairwise disjoint rays, choose one
+vertex $x_R\in V(R)$ for each $R\in\mathcal R$. Then
+\[
+ |\mathcal R|\le |V|=\aleph_1.
+\]
+The end has degree $\aleph_1$. The exclusion of stars follows from
+Lemma~\ref{d:lem:no-star} because $H$ is a spanning subgraph of $I_0$.
+\end{proof}
+
+For a proposed subdivision we need a club of levels at which a
+subdivided horizontal ray lies above the cut and the lower endpoints
+of its ladder paths lie below it. We color the entire ladder paths
+so that their first vertices below the cut have the required colors.
+
+\begin{lemma}\label{d:lem:two-colors}
+Let $L$ be a spanning subgraph of $I_0$. Suppose $L$ contains a
+subdivision of $\Infl{G_S}$ for some sparse graph $G_S$ on an
+$\omega_1$-tree $S$. There are a coloring $c\colon V\to\{0,1\}$ and
+a club $C$ of nonzero limits such that for every $\alpha\in C$,
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $b(x)<\alpha$ for every $x\in X_\alpha$,
+\item some $t\in T^\alpha$ has infinitely many vertices of each color
+in $\partial_\alpha^L Y_t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix a subdivision $J$ of $\Infl{G_S}$ in $L$, and write $x_{s,n}$
+for the image of $(s,n)\in S\times\omega$. Let $Q_{s,n}$ be the path
+replacing the horizontal edge $(s,n)(s,n+1)$. Its endpoints are
+$x_{s,n}$ and $x_{s,n+1}$. For $n<m$, the subdivision conditions give
+\[
+ V(Q_{s,n})\cap V(Q_{s,m})=
+ \begin{cases}
+  \{x_{s,n+1}\}&m=n+1,\\
+  \varnothing&m>n+1.
+ \end{cases}
+\]
+Therefore $Q_s=\bigcup_{n<\omega}Q_{s,n}$ is a ray containing
+$x_{s,0},x_{s,1},\ldots$ in this order. For $s\ne s'$,
+\[
+ V(Q_{s,n})\cap V(Q_{s',m})=\varnothing\quad(n,m<\omega),
+ \qquad V(Q_s)\cap V(Q_{s'})=\varnothing.
+\]
+
+For each limit node $s$ and each $n<\omega$, let $P_{s,n}$ be the
+path replacing the edge
+\[
+ (s,n)(\ell_n^S(s),n),
+\]
+where $\ell_n^S(s)$ is the $n$th entry of the ladder at $s$ in $G_S$.
+Read $P_{s,n}$ from $x_{s,n}$ to $x_{\ell_n^S(s),n}$. Define
+$c:V\to\{0,1\}$ by
+\begin{equation}\label{d:eq:parity}
+ \begin{aligned}
+ c(x_{s,n})&=n\bmod 2 &&(s\in S,\ n<\omega),\\
+ c(w)&=n\bmod 2 &&(s\text{ a limit node},\ n<\omega,
+                         w\text{ internal to }P_{s,n}).
+ \end{aligned}
+\end{equation}
+Set $c(w)=0$ for every vertex outside the two displayed cases.
+Each internal vertex belongs to one replacement path and lies
+outside the set of original vertices. Thus these rules define a
+function. The two endpoints of $P_{s,n}$ have source coordinate $n$,
+so
+\[
+ c[V(P_{s,n})]=\{n\bmod 2\}.
+\]
+If $P_{s,n}$ and $P_{t,m}$ share an endpoint, that endpoint is an
+original image with source second coordinates $n$ and $m$. Injectivity
+gives $n=m$.
+
+For $w=(u,k)\in V$ put $\tau(w)=\treeht_T(u)$. For each
+$\beta<\omega_1$, let
+\begin{align*}
+ U_\beta={}&b[T^\beta\times\omega]\\
+ &{}\cup\{\tau(x_{s,n}):s\in S^\beta,\ n<\omega\}\\
+ &{}\cup\{\treeht_S(s):s\in S,\quad
+                   V(Q_s)\cap(T^\beta\times\omega)\ne\varnothing\}.
+\end{align*}
+The first two sets are countable because
+\[
+ |T^\beta\times\omega|\le\aleph_0,
+ \qquad |S^\beta\times\omega|\le\aleph_0.
+\]
+For each $s$ with $V(Q_s)\cap(T^\beta\times\omega)\ne\varnothing$,
+choose a vertex $w_s$ in this intersection. The rays $Q_s$ are
+pairwise disjoint, so
+\[
+ s\longmapsto w_s
+\]
+is an injection into the countable set $T^\beta\times\omega$. The third
+set is therefore countable as well, and $|U_\beta|\le\aleph_0$.
+
+Let $C$ be the club of nonzero limits given by
+Lemma~\ref{d:lem:club} for this family $(U_\beta)_{\beta<\omega_1}$,
+and fix $\alpha\in C$. If $x\in X_\alpha$, then
+$\tau(x)=\beta<\alpha$ and $b(x)\in U_\beta\subseteq\alpha$,
+proving (i). We also have
+\begin{equation}\label{d:eq:cuts}
+ \begin{aligned}
+ r\in S^{<\alpha} &\quad\Longrightarrow\quad
+                    x_{r,n}\in X_\alpha\quad(n<\omega),\\
+ s\in S^\alpha &\quad\Longrightarrow\quad
+                    V(Q_s)\cap X_\alpha=\varnothing .
+ \end{aligned}
+\end{equation}
+For the first implication, put $\beta=\treeht_S(r)<\alpha$. The
+second set defining $U_\beta$ gives
+\[
+ \tau(x_{r,n})\in U_\beta\subseteq\alpha
+ \quad(n<\omega).
+\]
+For the second, suppose $w\in V(Q_s)\cap X_\alpha$ and put
+$\beta=\tau(w)<\alpha$. The third set defining $U_\beta$ gives
+\[
+ \alpha=\treeht_S(s)\in U_\beta\subseteq\alpha,
+\]
+a contradiction.
+
+Choose $s\in S^\alpha$, possible because every level of an
+$\omega_1$-tree is nonempty. The second implication of
+\eqref{d:eq:cuts} and Lemma~\ref{d:lem:finite-boundary}(i) put $Q_s$
+in a single cone $Y_t$ with $t\in T^\alpha$. Since $\alpha$ is a
+nonzero limit, for every $n<\omega$ there is a path
+$P_{s,n}=(p_{n,0},\ldots,p_{n,m_n})$ as above, with $m_n\ge 1$.
+Its endpoints satisfy
+\[
+ p_{n,0}=x_{s,n}\in V(Q_s)\subseteq Y_t,\qquad
+ p_{n,m_n}=x_{\ell_n^S(s),n}\in X_\alpha.
+\]
+The last inclusion follows from \eqref{d:eq:cuts} and
+$\ell_n^S(s)<_S s$.
+
+Let $j_n$ be the least $j\le m_n$ with $p_{n,j}\in X_\alpha$ and
+set $w_n=p_{n,j_n}$. The endpoints of the path ensure
+$1\le j_n\le m_n$. By the choice of $j_n$,
+\[
+ \{p_{n,j}:0\le j<j_n\}\cap X_\alpha=\varnothing.
+\]
+The segment from $p_{n,0}$ to $p_{n,j_n-1}$ meets $Q_s$ at
+$p_{n,0}$. Its union with $Q_s$ is connected and avoids $X_\alpha$.
+Lemma~\ref{d:lem:finite-boundary}(i) puts this union in $Y_t$. In particular,
+\[
+ p_{n,j_n-1}\in Y_t,\qquad w_n\in X_\alpha,
+ \qquad p_{n,j_n-1}w_n\in E(L).
+\]
+Hence $w_n\in\partial_\alpha^L Y_t$.
+The case $j_n=1$ uses the single vertex $x_{s,n}$ before the cut.
+In every case $c(w_n)=n\bmod 2$ by \eqref{d:eq:parity}, including
+$j_n<m_n$ when $w_n$ is internal to the path. For $n\ne m$, the
+four source endpoints of $P_{s,n}$ and $P_{s,m}$ are distinct:
+\[
+ \{(s,n),(\ell_n^S(s),n)\}\cap
+ \{(s,m),(\ell_m^S(s),m)\}=\varnothing.
+\]
+The images are distinct, and the interiors are pairwise disjoint
+and avoid all original images. Hence
+\[
+ V(P_{s,n})\cap V(P_{s,m})=\varnothing,
+ \qquad w_n\ne w_m.
+\]
+Consequently
+\[
+ \{w_{2j}:j<\omega\}\subseteq\partial_\alpha^L Y_t\cap c^{-1}[\{0\}],
+ \qquad
+ \{w_{2j+1}:j<\omega\}\subseteq\partial_\alpha^L Y_t\cap c^{-1}[\{1\}],
+\]
+and both sets on the left have cardinality $\aleph_0$. This proves (ii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{d:thm:main}]
+The graph $H$ is connected, has vertex set $T\times\omega$ of size
+$\aleph_1$, and satisfies (i) and (ii) by Proposition~\ref{d:prop:end}.
+If $H$ contains a subdivision as in (iii), apply
+Lemma~\ref{d:lem:two-colors} to $L=H$ to obtain the coloring $c$
+and a club $C$. Set $A=b[\{x\in V:c(x)=1\}]$.
+By stationarity there is $\alpha\in C$ with
+$A_\alpha^\diamondsuit=A\cap\alpha$. By part (i) of the lemma,
+$b(x)<\alpha$ for every $x\in X_\alpha$, so \eqref{d:eq:predict} yields
+\[
+ d_\alpha(x)=1
+ \quad\Longleftrightarrow\quad b(x)\in A_\alpha^\diamondsuit
+ \quad\Longleftrightarrow\quad b(x)\in A
+ \quad\Longleftrightarrow\quad c(x)=1 .
+\]
+The last equivalence uses injectivity of $b$. By part (ii) some
+$t\in T^\alpha$ has infinitely many lower boundary vertices of
+each color under $c$, hence also under $d_\alpha$ since
+$\partial_\alpha^H Y_t\subseteq X_\alpha$.
+But Lemma~\ref{d:lem:almost-monochromatic} gives
+\[
+ \partial_\alpha^H Y_t\cap d_\alpha^{-1}[\{1-i_t\}]\subseteq E_t,
+ \qquad |E_t|<\omega.
+\]
+This contradiction proves (iii).
+\end{proof}
+
+The graph $H$ depends on the fixed diamond sequence and the
+inflation $I_0$. For each proposed subdivision, diamond supplies
+agreement on the whole of $X_\alpha$ at one level of its club, so
+the agreement applies to the boundary of the cone containing the
+ray $Q_s$ at that level.
+
+\section{Components and paths for the positive result}\label{m:sec:statement}\label{m:sec:cuts}\label{m:sec:layers}
+
+For the positive result we use the ray inflation of
+\cite[Definition~6.1]{GKMP}, with a special Aronszajn tree and a sparse
+graph satisfying \eqref{m:eq:star}, as in \cite[Theorem~6.6]{GKMP}.
+The following theorem proves $\Phi$ under $\MA$.
+
+\begin{theorem}\label{m:thm:main}
+Assume $\MA$. Let $\eps$ be an end of degree $\aleph_1$ in a graph $G$.
+If $\eps$ contains no $\aleph_1$-star of rays, then there are a special
+Aronszajn tree $S$ and a sparse $S$-graph $A$ satisfying
+\eqref{m:eq:star} such that $G$ contains a subdivision of $\Infl A$
+all of whose rays represent $\eps$.
+\end{theorem}
+
+Fix $G$ and $\eps$ as in the theorem. Assume that $\eps$ contains
+no $\aleph_1$-star of rays. We shall choose a countable layer of
+vertices for each level of $S$. Each node $s$ will correspond to
+a component outside its layer. We shall map $(s,n)$ to a neighbor
+of that component in the layer. For a ladder edge at $s$, the
+first vertex of a path in an earlier layer will determine both
+the lower node and the image of the lower endpoint.
+
+We identify a component with its vertex set. For $W\subseteq V(G)$,
+an $\eps$--$W$ \emph{comb} consists of a ray
+$R\in\eps$, called the \emph{spine}, and infinitely many pairwise
+disjoint paths $P$ from $R$ to $W$. We require
+\[
+ V(R)\cap W=\varnothing,\qquad
+ P^\circ\cap(V(R)\cup W)=\varnothing.
+\]
+The endpoint of $P$ in $W$ is a \emph{tooth}. The \emph{interior}
+of a comb $C$ is $V(C)\setminus W$. In particular, it contains $R$.
+
+Suppose $Q,R\in\eps$, $V(Q)\subseteq W$ and $V(R)\cap W=\varnothing$.
+We construct an $\eps$--$W$ comb with spine $R$. Given the first $n$
+paths, put
+\[
+ Z_n=\bigcup_{i<n}V(P_i),\qquad
+ Z_0=\varnothing,\qquad
+ |Z_n|\le n\cdot\sup_{i<n}|V(P_i)|<\aleph_0.
+\]
+Take a path $(v_0,\ldots,v_m)$ in $K_G(\eps,Z_n)$ from a tail of
+$R$ to a tail of $Q$. Such tails lie in this component since
+$R,Q\in\eps$. Set
+\[
+ j=\min\{k\le m:v_k\in W\},\qquad
+ i=\max\{k<j:v_k\in V(R)\}.
+\]
+Here $v_m\in W$ and $v_0\in V(R)\setminus W$, so $0\le i<j\le m$.
+The path $P_n=(v_i,\ldots,v_j)$ satisfies
+\[
+ P_n^\circ\cap(V(R)\cup W)=\varnothing,\qquad V(P_n)\cap Z_n=\varnothing.
+\]
+Thus $R$ and the paths $P_n$, $n<\omega$, form the required comb.
+
+\begin{lemma}[A consequence of {\cite[Lemma~2.1]{GKMP}}]
+\label{m:lem:combs}
+For each countable $W\subseteq V(G)$ there is a countable set
+$Y\subseteq V(G)\setminus W$ meeting the interior of every
+$\eps$--$W$ comb in $G$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $(C_\xi)_{\xi<\omega_1}$ are $\eps$--$W$ combs with
+pairwise disjoint interiors $I_\xi=V(C_\xi)\setminus W$. For
+$w\in W$ put
+\[
+ J_w=\{\xi<\omega_1:w\text{ is a tooth of }C_\xi\},
+ \qquad W'=\{w\in W:|J_w|\ge\aleph_0\}.
+\]
+Discard the combs with a tooth outside $W'$. Their indices form the set
+\[
+ J=\bigcup_{w\in W\setminus W'}J_w,\qquad
+ |J|\le|W\setminus W'|\cdot\aleph_0\le\aleph_0.
+\]
+Hence $|\omega_1\setminus J|=\aleph_1$. Each remaining comb has
+infinitely many distinct teeth in $W'$, so
+$\aleph_0\le |W'|\le |W|\le\aleph_0$.
+
+We claim that
+\begin{equation}\label{m:eq:teeth}
+ w\in W',\quad Z\subseteq V(G)\setminus\{w\},\quad |Z|<\aleph_0
+ \quad\Longrightarrow\quad w\in K_G(\eps,Z).
+\end{equation}
+Indeed, the interiors of the original combs are disjoint. Thus
+\[
+ |\{\xi<\omega_1:I_\xi\cap Z\ne\varnothing\}|
+ \le |Z|<\aleph_0\le |J_w|.
+\]
+Choose $\xi\in J_w$ with $I_\xi\cap Z=\varnothing$. The spine of
+$C_\xi$ and its path to $w$ lie in $I_\xi\cup\{w\}\subseteq V(G)\setminus Z$.
+The spine belongs to $\eps$, so the path joins $w$ to $K_G(\eps,Z)$.
+
+Enumerate $W'=\{w_i:i<\omega\}$ without repetition. Start with
+$P_0=(w_0)$. Given a finite path $P_n$ ending at $u\in W'$, put
+\[
+ i=\min\{j<\omega:w_j\notin V(P_n)\},\qquad
+ v=w_i,\qquad Z=V(P_n)\setminus\{u\}.
+\]
+The minimum exists since $|V(P_n)|<\aleph_0=|W'|$. By
+\eqref{m:eq:teeth}, $u,v\in K_G(\eps,Z)$. Choose a $u$--$v$ path
+$P$ in that component. Then
+\[
+ V(P)\cap V(P_n)=\{u\},\qquad v\ne u.
+\]
+Append $P$ to $P_n$ to obtain $P_{n+1}$. Each $P_n$ is an initial
+segment of $P_{n+1}$. By the choice of $i$,
+\[
+ |V(P_{n+1})|\ge |V(P_n)|+1,\qquad
+ \{w_0,\ldots,w_n\}\subseteq V(P_n)\quad(n<\omega).
+\]
+Thus $Q=\bigcup_{n<\omega}P_n$ is a ray containing $W'$. A repeated
+vertex would already occur twice on some $P_n$. For any finite
+$Z\subseteq V(G)$, take a tail $Q'$ of $Q$ in $G-Z$. Then
+\[
+ |W'\setminus V(Q')|\le |V(Q)\setminus V(Q')|<\aleph_0,
+ \qquad V(Q')\cap W'\ne\varnothing.
+\]
+By \eqref{m:eq:teeth} and connectedness, $V(Q')\subseteq K_G(\eps,Z)$.
+Hence $Q\in\eps$.
+
+Keep only the indices in
+\[
+ J'=\{\xi\in\omega_1\setminus J:I_\xi\cap V(Q)=\varnothing\}.
+\]
+Disjointness gives
+$|(\omega_1\setminus J)\setminus J'|\le |V(Q)|=\aleph_0$,
+so $|J'|=\aleph_1$. For $\xi\in J'$, let $R_\xi$ be the spine of
+$C_\xi$. If $P$ is a path of $C_\xi$ from $u\in V(R_\xi)$ to a tooth
+$w$, then
+\[
+ V(P)\setminus\{w\}\subseteq I_\xi,\quad
+ w\in W'\subseteq V(Q),\quad
+ V(P)\cap(V(R_\xi)\cup V(Q))=\{u,w\}.
+\]
+For distinct $\xi,\eta\in J'$ we have
+\[
+ V(C_\xi)\cap V(C_\eta)\subseteq W'\subseteq V(Q),\qquad
+ V(R_\xi)\subseteq I_\xi,\qquad V(R_\eta)\subseteq I_\eta.
+\]
+Thus no path meets another spine. Paths of different combs can meet
+only at a common tooth on $Q$. Within each comb they are pairwise
+disjoint. We obtain an $\aleph_1$-star in $\eps$ with center $Q$ and
+leaves $R_\xi$ for $\xi\in J'$, a contradiction.
+
+Now choose combs by recursion. At stage $\lambda<\omega_1$ put
+\[
+ Y_\lambda=\bigcup_{\xi<\lambda} I_\xi,\qquad Y_0=\varnothing.
+\]
+If possible, choose an $\eps$--$W$ comb $C_\lambda$ with
+$I_\lambda=V(C_\lambda)\setminus W$ disjoint from $Y_\lambda$.
+The contradiction above forces the recursion to stop at some
+$\lambda<\omega_1$. Each comb has at most $\aleph_0$ paths, since
+their endpoints on its spine are distinct. The paths are finite, so
+\[
+ Y_\lambda\subseteq V(G)\setminus W,\qquad
+ |Y_\lambda|=\left|\bigcup_{\xi<\lambda}I_\xi\right|
+ \le|\lambda|\cdot\aleph_0\le\aleph_0.
+\]
+At this stage every $\eps$--$W$ comb has interior meeting
+$Y=Y_\lambda$.
+\end{proof}
+
+We next choose a layer $B$ outside the set $X$ of earlier vertices.
+It must contain teeth of combs and the internal vertices of certain
+paths.
+
+\begin{lemma}\label{m:lem:closure}
+Let $X\subseteq V(G)$ be countable. Suppose that $X=\varnothing$
+or $X$ contains a ray of $\eps$. There is a countable
+$B\subseteq V(G)\setminus X$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $X=\varnothing$, then $B$ contains a ray of $\eps$.
+For each $R\in\eps$ disjoint from $X\cup B$, there is an
+$\eps$--$B$ comb in $G-X$ with spine $R$.
+\item Let $x,y\in X\cup B$ and $Z\in[V(G)]^{<\omega}$.
+If some $x$--$y$ path $P$ in $G-Z$ satisfies $P^\circ\cap X=\varnothing$,
+then some $x$--$y$ path $P'$ in $G-Z$ satisfies $(P')^\circ\subseteq B$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $X=\varnothing$, choose $Q\in\eps$ and set $B^{(0)}=V(Q)$.
+If $X\ne\varnothing$, let $B^{(0)}$ be the countable set given by
+Lemma~\ref{m:lem:combs} for $W=X$. In either case,
+$|B^{(0)}|\le\aleph_0$ and $B^{(0)}\cap X=\varnothing$.
+
+Given $B^{(i)}$, put $W_i=X\cup B^{(i)}$. For each
+\[
+ (x,y,F)\in W_i\times W_i\times[W_i]^{<\omega},
+\]
+choose one $x$--$y$ path $P$ in $G-F$ with $P^\circ\cap X=\varnothing$
+if such a path exists. Let $\mathcal P_i$ be the set of chosen paths.
+Set
+\[
+ B^{(i+1)}=B^{(i)}\cup\bigcup_{P\in\mathcal P_i}P^\circ.
+\]
+If $|W_i|\le\aleph_0$, then
+\begin{align*}
+ |[W_i]^{<\omega}|&\le\left|\bigcup_{n<\omega}W_i^n\right|
+                         \le\aleph_0\cdot\aleph_0=\aleph_0,\\
+ |\mathcal P_i|&\le |W_i|^2\cdot|[W_i]^{<\omega}|\le\aleph_0,\\
+ |B^{(i+1)}|&\le |B^{(i)}|+|\mathcal P_i|\cdot\aleph_0\le\aleph_0.
+\end{align*}
+Each added vertex lies outside $X$. Induction gives
+\[
+ B=\bigcup_{i<\omega}B^{(i)}\subseteq V(G)\setminus X,\qquad
+ |B|\le\aleph_0\cdot\aleph_0=\aleph_0.
+\]
+
+For (ii), take $x,y,Z,P$ as in the hypothesis. Put
+$F=Z\cap(X\cup B)$. Since the $W_i$ increase and
+$\bigcup_{i<\omega}W_i=X\cup B$, each $v\in F\cup\{x,y\}$ belongs
+to some $W_{i_v}$. Take $i=\max\{i_v:v\in F\cup\{x,y\}\}$. Then
+\[
+ F\cup\{x,y\}\subseteq W_i,\qquad V(P)\cap F=\varnothing.
+\]
+Thus a path $P'$ was chosen for $(x,y,F)$ at stage $i$. We have
+\[
+ (P')^\circ\subseteq B^{(i+1)}\subseteq B,\qquad
+ V(P')\subseteq (X\cup B)\setminus F=(X\cup B)\setminus Z.
+\]
+
+For (i), let $R\in\eps$ with $V(R)\cap(X\cup B)=\varnothing$.
+If $X=\varnothing$, use $V(Q)\subseteq B^{(0)}\subseteq B$ and the
+construction before Lemma~\ref{m:lem:combs} with $W=B$.
+
+If $X\ne\varnothing$, then $X$ contains a ray of $\eps$. The same
+construction with $W=X$ gives an $\eps$--$X$ comb with spine $R$
+and paths $(P_n)_{n<\omega}$. Put
+\[
+ I=\{n<\omega:V(P_n)\cap B^{(0)}\ne\varnothing\}.
+\]
+If $I$ were finite, the paths with $n\in\omega\setminus I$ and the
+spine $R$ would form an $\eps$--$X$ comb with interior disjoint
+from $B^{(0)}$. This contradicts the choice of $B^{(0)}$.
+Hence $|I|=\aleph_0$. For $n\in I$, write $P_n=(v_0,\ldots,v_m)$
+from $R$ to $X$ and put
+\[
+ j=\min\{k\le m:v_k\in B\},\qquad P'_n=(v_0,\ldots,v_j).
+\]
+Since $V(P_n)\cap B^{(0)}\ne\varnothing$, $v_0\notin B$ and
+$v_m\in X$, we have $0<j<m$. Thus
+\[
+ V(P'_n)\cap X=\varnothing,\qquad
+ V(P'_n)\cap B=\{v_j\},\qquad V(P'_n)\cap V(R)=\{v_0\}.
+\]
+The paths $P'_n$ remain pairwise disjoint since $V(P'_n)\subseteq V(P_n)$.
+They form the required comb with $R$ in $G-X$.
+\end{proof}
+
+Fix $X$ and $B$ as in Lemma~\ref{m:lem:closure}. For each component
+$D$ of $G-(X\cup B)$ containing a ray of $\eps$, put
+\[
+ M(D)=N_G(D)\cap B.
+\]
+
+\begin{lemma}\label{m:lem:neighbors}
+At most countably many components $D$ of $G-(X\cup B)$ contain
+a ray of $\eps$. For each such $D$ the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $M(D)$ is infinite.
+\item If $Z\in[V(G)]^{<\omega}$ and $x,y\in M(D)\setminus Z$ are
+distinct, then $G[B\setminus Z]$ contains an $x$--$y$ path.
+\item Let $Z\in[V(G)]^{<\omega}$, $x\in M(D)\setminus Z$ and $R\in\eps$
+with $V(R)\subseteq D$. Then $x$ and a tail of $R$ lie in the same
+component of $G-(X\cup Z)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Take $R\in\eps$ with $V(R)\subseteq D$. Lemma~\ref{m:lem:closure}(i)
+gives an $\eps$--$B$ comb $C$ in $G-X$ with spine $R$. Each path
+of $C$ with its tooth deleted still meets $R$. Hence
+$V(C)\setminus B$ is connected in $G-(X\cup B)$ and
+\[
+ V(R)\subseteq V(C)\setminus B\subseteq D.
+\]
+The last edge of each path joins its tooth to $D$. The teeth are
+distinct, so
+\[
+ V(C)\cap B\subseteq M(D)\subseteq B,\qquad
+ \aleph_0=|V(C)\cap B|\le |M(D)|\le |B|\le\aleph_0.
+\]
+This proves (i).
+
+For each such $D$, choose one comb $C_D$ as above.
+Lemma~\ref{m:lem:combs} with $W=B$ gives a countable set $Y$ meeting
+all their interiors. Choose
+\[
+ y_D\in Y\cap(V(C_D)\setminus B)\subseteq Y\cap D.
+\]
+Distinct components are disjoint, so $D\mapsto y_D$ is an injection
+into $Y$. This proves the countable bound.
+
+For (ii), choose $u,v\in D$ with $xu,yv\in E(G)$. Join $u$ to $v$
+in $D$, using the path $(u)$ if $u=v$. Add $x$ and $y$ at the
+two ends to get a path $P$. Then
+\[
+ P^\circ\subseteq D\subseteq V(G)\setminus(X\cup B),\qquad
+ V(P)\cap B=\{x,y\},\qquad V(P)\cap(Z\cap B)=\varnothing.
+\]
+Apply Lemma~\ref{m:lem:closure}(ii) with the finite set $Z\cap B$.
+The resulting $x$--$y$ path $P'$ satisfies
+\[
+ V(P')=\{x,y\}\cup(P')^\circ\subseteq B\setminus(Z\cap B)=B\setminus Z.
+\]
+
+For (iii), use the comb $C$ with spine $R$. Choose a tail $R'$ of
+$R$ in $G-Z$. For the family $\mathcal P$ of disjoint paths of $C$,
+\[
+ F=Z\cup(V(R)\setminus V(R')),\qquad
+ |\{P\in\mathcal P:V(P)\cap F\ne\varnothing\}|
+ \le |F|<\aleph_0=|\mathcal P|.
+\]
+Choose $P\in\mathcal P$ avoiding $F$. It joins $R'$ to a tooth
+$w\in M(D)\setminus Z$. If $w=x$, take $P'=(x)$. Otherwise use
+(ii) to choose an $x$--$w$ path $P'$ in $G[B\setminus Z]$. Now
+\[
+ x\in V(P'),\quad w\in V(P')\cap V(P),\quad
+ V(P)\cap V(R')\ne\varnothing.
+\]
+All three subgraphs lie in $G-(X\cup Z)$, so their union is connected
+there.
+\end{proof}
+
+Let $R,R'\in\eps$ lie in one such $D$. For any finite set $Z$,
+Lemma~\ref{m:lem:neighbors}(i) gives an $x\in M(D)\setminus Z$.
+By (iii) the component of $G-(X\cup Z)$ containing $x$ contains
+tails of both $R$ and $R'$. Thus all rays of $\eps$ in $D$ belong
+to one end of $G-X$. If an end of $G-X$ contains a family
+$\mathcal R$ of $\aleph_1$ disjoint rays of $\eps$, then
+\[
+ |\{R\in\mathcal R:V(R)\cap B\ne\varnothing\}|\le |B|\le\aleph_0.
+\]
+Some $R\in\mathcal R$ therefore lies in a component $D$ of
+$G-(X\cup B)$. Since each $D$ determines just one such end and
+there are at most $\aleph_0$ choices of $D$, there are at most
+$\aleph_0$ such ends of $G-X$.
+
+We shall also use the following fact. Let $\mathcal R$ be any family
+of $\aleph_1$ disjoint rays of $\eps$ in $G$. Put
+\[
+ \mathcal R'=\{R\in\mathcal R:V(R)\cap(X\cup B)=\varnothing\}.
+\]
+By disjointness,
+\[
+ |\mathcal R\setminus\mathcal R'|\le |X\cup B|\le\aleph_0,\qquad
+ |\mathcal R'|=\aleph_1.
+\]
+Let $\mathcal D$ consist of the components $D$ of $G-(X\cup B)$
+containing a ray of $\eps$. Each ray in $\mathcal R'$ lies in
+exactly one $D\in\mathcal D$. If each $D$ contained at most
+countably many of them, Lemma~\ref{m:lem:neighbors} would give
+\[
+ \begin{aligned}
+ \aleph_1=|\mathcal R'|
+ &=\left|\bigcup_{D\in\mathcal D}
+             \{R\in\mathcal R':V(R)\subseteq D\}\right|\\
+ &\le|\mathcal D|\cdot\aleph_0\le\aleph_0.
+ \end{aligned}
+\]
+Hence one component contains $\aleph_1$ rays of $\mathcal R$.
+
+We choose the layers by recursion on $\alpha<\omega_1$.
+Start with $X_0=\varnothing$. Given $X_\alpha$, take $B_\alpha$
+from Lemma~\ref{m:lem:closure} with $X=X_\alpha$. Put
+\[
+ X_{\alpha+1}=X_\alpha\cup B_\alpha,\qquad
+ X_\lambda=\bigcup_{\alpha<\lambda}X_\alpha
+ \quad(0<\lambda<\omega_1\text{ a limit}).
+\]
+At successor and limit stages, respectively,
+\[
+ \begin{aligned}
+ |X_{\alpha+1}|&\le |X_\alpha|+|B_\alpha|\le\aleph_0,\\
+ |X_\lambda|&=\left|\bigcup_{\alpha<\lambda}X_\alpha\right|
+             \le|\lambda|\cdot\aleph_0\le\aleph_0.
+ \end{aligned}
+\]
+For $\alpha>0$, $B_0\subseteq X_\alpha$ contains a ray of $\eps$.
+This verifies the hypotheses of the lemma at each step. The recursion
+gives
+\[
+ X_\alpha=\bigcup_{\gamma<\alpha}B_\gamma,\qquad
+ B_\alpha\cap X_\alpha=\varnothing,\qquad
+ B_\gamma\cap B_\alpha=\varnothing\quad(\gamma<\alpha).
+\]
+
+Since $\eps$ has degree $\aleph_1$, the preceding argument with
+$X=X_0$ and $B=B_0$ gives a component $D_0$ of $G-X_1$ containing
+$\aleph_1$ disjoint rays of $\eps$. For $\alpha<\omega_1$, let
+$\mathcal D_\alpha$ consist of the components $D$ of $G-X_{\alpha+1}$
+such that $D\subseteq D_0$ and $D$ contains $\aleph_1$ disjoint
+rays of $\eps$. By Lemma~\ref{m:lem:neighbors},
+\[
+ \mathcal D_0=\{D_0\},\qquad |\mathcal D_\alpha|\le\aleph_0.
+\]
+
+Let $D\in\mathcal D_\alpha$ and $\gamma\le\alpha$. Since
+$X_{\gamma+1}\subseteq X_{\alpha+1}$, $D$ is connected in
+$G-X_{\gamma+1}$. Let $D\restrict\gamma$ be the unique component
+of that graph containing $D$. It is connected in $G-X_1$ and
+meets $D_0$ in at least $D$. Hence
+\[
+ D\subseteq D\restrict\gamma\subseteq D_0,\qquad
+ D\restrict\gamma\in\mathcal D_\gamma.
+\]
+Indeed, all the disjoint rays in $D$ lie in $D\restrict\gamma$.
+For $\eta\le\gamma\le\alpha$, uniqueness of the component of
+$G-X_{\eta+1}$ containing $D$ gives
+\[
+ (D\restrict\gamma)\restrict\eta=D\restrict\eta.
+\]
+
+For $\alpha<\lambda<\omega_1$, take $\aleph_1$ disjoint rays of
+$\eps$ in $D$. Apply the preceding argument to this family with
+$X=X_\lambda$ and $B=B_\lambda$. Some component $D'$ of
+$G-X_{\lambda+1}$ contains $\aleph_1$ of the chosen rays. Since
+$X_{\alpha+1}\subseteq X_{\lambda+1}$, $D'$ is connected in
+$G-X_{\alpha+1}$. It meets $D$ in the chosen rays that it contains.
+Consequently
+\[
+ D'\subseteq D\subseteq D_0,\qquad D'\in\mathcal D_\lambda,\qquad
+ D'\restrict\alpha=D.
+\]
+In particular, taking $D=D_0$ gives $\mathcal D_\lambda\ne\varnothing$
+at every higher level.
+
+Take $U$ and $h_U$ from Lemma~\ref{lem:aux-tree}. Set
+\[
+ S^\alpha=\mathcal D_\alpha\times U^\alpha,\qquad
+ S=\bigcup_{\alpha<\omega_1}S^\alpha,\qquad
+ (D,u)\restrict\gamma=(D\restrict\gamma,u\restrict\gamma)
+ \quad((D,u)\in S^\alpha,\ \gamma\le\alpha).
+\]
+The levels are disjoint since the $U^\alpha$ are disjoint. For
+$s\in S^\alpha$ put
+\[
+ t<_S s\quad\Longleftrightarrow\quad
+ t=s\restrict\gamma\text{ for some }\gamma<\alpha.
+\]
+For $\eta<\gamma\le\alpha$ we have
+$(s\restrict\gamma)\restrict\eta=s\restrict\eta$ in both coordinates.
+This gives transitivity and
+\[
+ s\restrict\eta<_S s\restrict\gamma\quad(\eta<\gamma\le\alpha).
+\]
+Heights strictly decrease under proper restriction. The predecessors
+of $s$ therefore have order type $\alpha$. If $u_0$ is the root of
+$U$, then $s\restrict 0=(D_0,u_0)$ for all $s$. Also
+\[
+ 1\le |S^\alpha|=|\mathcal D_\alpha|\cdot |U^\alpha|
+ \le\aleph_0\cdot\aleph_0=\aleph_0.
+\]
+Thus $S$ is an $\omega_1$-tree. For $\lambda>\alpha$, $\lambda<\omega_1$,
+choose $D'\in\mathcal D_\lambda$ and $u'\in U^\lambda$ extending
+$D$ and $u$, respectively. Then $(D',u')\restrict\alpha=(D,u)$.
+Finally set $h:S\to\omega$ by $h(D,u)=h_U(u)$. We have
+\[
+ (D,u)<_S(D',u')\ \Longrightarrow\ u<_U u'\
+ \Longrightarrow\ h(D,u)=h_U(u)\ne h_U(u')=h(D',u').
+\]
+Hence $S$ is a special Aronszajn tree.
+
+For $s=(D,u)\in S^\alpha$ put
+\[
+ D_s=D,\qquad M_s=N_G(D_s)\cap B_\alpha.
+\]
+We shall choose the image of each $(s,n)$ in $M_s$. By
+Lemma~\ref{m:lem:neighbors}(i) and (ii), $|M_s|=\aleph_0$ and
+any two distinct vertices of $M_s\setminus Z$ can be joined in
+$G[B_\alpha\setminus Z]$ for finite $Z$. Take $R\in\eps$ in $D_s$.
+By (iii), each $x\in M_s\setminus Z$ lies with a tail of $R$ in
+one component of $G-(X_\alpha\cup Z)\subseteq G-Z$. Thus
+\begin{equation}\label{m:eq:end}
+ Z\in[V(G)]^{<\omega},\qquad x\in M_s\setminus Z
+ \quad\Longrightarrow\quad x\in K_G(\eps,Z).
+\end{equation}
+Distinct nodes on the same level may have the same $M_s$. We must
+avoid all previously used vertices when we choose a new image.
+
+\begin{lemma}\label{m:lem:descent}
+Let $s\in S^\alpha$, $Z\in[V(G)]^{<\omega}$ and $x\in M_s\setminus Z$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each $\beta<\alpha$ there are an ordinal
+$\delta\in[\beta,\alpha)$, a vertex $w\in M_{s\restrict\delta}$
+and an $x$--$w$ path $P$ in $G-Z$ with $V(P)\setminus\{w\}\subseteq B_\alpha$.
+\item If $\alpha=\gamma+1$, then for each $y\in M_{\pred(s)}\setminus Z$
+there is an $x$--$y$ path in $G[(B_\gamma\cup B_{\gamma+1})\setminus Z]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), take $R\in\eps$ in $D_s$. We have
+\[
+ V(R)\subseteq D_s\subseteq D_{s\restrict\beta},\qquad
+ |Z|<\aleph_0=|M_{s\restrict\beta}|.
+\]
+Choose $z\in M_{s\restrict\beta}\setminus Z$. By
+Lemma~\ref{m:lem:neighbors}(iii), $x$ lies with a tail of $R$ in
+one component of $G-(X_\alpha\cup Z)$. The same lemma puts $z$
+with a tail of $R$ in one component of $G-(X_\beta\cup Z)$.
+The two tails meet and
+\[
+ X_\beta\subseteq X_\alpha,\qquad
+ G-(X_\alpha\cup Z)\subseteq G-(X_\beta\cup Z).
+\]
+Thus there is an $x$--$z$ path $(v_0,\ldots,v_m)$ in
+$G-(X_\beta\cup Z)$. Set
+\[
+ j=\min\{i\le m:v_i\in X_\alpha\},\qquad w=v_j.
+\]
+Here $v_0=x\in B_\alpha$ and $v_m=z\in B_\beta\subseteq X_\alpha$,
+so $1\le j\le m$. Since
+\[
+ w\in X_\alpha\setminus X_\beta=\bigcup_{\beta\le\delta<\alpha}B_\delta,
+\]
+there is a unique $\delta\in[\beta,\alpha)$ with $w\in B_\delta$.
+The segment $(v_0,\ldots,v_j)$ avoids $Z$, has both endpoints in
+$X_\alpha\cup B_\alpha$ and has no internal vertex in $X_\alpha$.
+Lemma~\ref{m:lem:closure}(ii) gives an $x$--$w$ path $P$ in $G-Z$
+with $P^\circ\subseteq B_\alpha$. Hence
+\[
+ V(P)\setminus\{w\}=\{x\}\cup P^\circ\subseteq B_\alpha,\qquad
+ B_\alpha\cap X_{\delta+1}=\varnothing
+ \quad(\delta+1\le\alpha).
+\]
+
+Choose $u\in D_s$ adjacent to $x$, using $x\in M_s$. The segment
+of $P$ before $w$ is connected, contains $x$ and avoids $X_{\delta+1}$.
+Also $D_s\cap X_{\delta+1}=\varnothing$. The edge $xu$ therefore gives
+\[
+ V(P)\setminus\{w\}\subseteq D_{s\restrict\delta}.
+\]
+The last edge of $P$ now shows that
+\[
+ w\in N_G(D_{s\restrict\delta})\cap B_\delta=M_{s\restrict\delta}.
+\]
+For $P=(x,w)$, the segment before $w$ consists of $x$ alone.
+
+For (ii), apply (i) with $\beta=\gamma$. We obtain
+$\gamma\le\delta<\gamma+1$, so $\delta=\gamma$ and
+$w\in M_{\pred(s)}\setminus Z$. If $w=y$, use $P$. Otherwise choose
+a $w$--$y$ path $P'$ in $G[B_\gamma\setminus Z]$ by
+Lemma~\ref{m:lem:neighbors}(ii). Since
+\[
+ V(P)\setminus\{w\}\subseteq B_{\gamma+1},\quad
+ V(P')\subseteq B_\gamma,\quad B_{\gamma+1}\cap B_\gamma=\varnothing,
+\]
+we have $V(P)\cap V(P')=\{w\}$. Concatenation gives an $x$--$y$
+path in $G[(B_\gamma\cup B_{\gamma+1})\setminus Z]$.
+\end{proof}
+
+At a limit level $\alpha$, we can take $\beta$ above any finite
+set of earlier heights. Part (i) then gives an ancestor at an
+unused height $\delta$ and a vertex $w$ for its prescribed index.
+
+\section{Finite conditions and the subdivision}\label{m:sec:forcing}\label{m:sec:dense}
+
+In a partial order $\PP$, write $q\le p$ when $q$ extends $p$.
+Two conditions $p,q$ are \emph{compatible} if some $r\in\PP$ satisfies
+$r\le p$ and $r\le q$. The \emph{countable chain condition} (ccc)
+means that every uncountable subset of $\PP$ contains two distinct
+compatible conditions. A set $\mathcal A\subseteq\PP$ is \emph{dense}
+if every $p\in\PP$ has an extension in $\mathcal A$. A \emph{filter}
+is a nonempty set $\mathcal F\subseteq\PP$ such that
+\[
+ \begin{aligned}
+ q\in\mathcal F,\ q\le p &\ \Longrightarrow\ p\in\mathcal F,\\
+ p,q\in\mathcal F &\ \Longrightarrow\
+ \text{some }r\in\mathcal F\text{ satisfies }r\le p,\ r\le q.
+ \end{aligned}
+\]
+We use $\MA$ in the following form. If $\PP$ is nonempty and ccc,
+and $\mathcal A$ is a family of at most $\aleph_1$ dense subsets of
+$\PP$, then some filter $\mathcal F$ satisfies
+$\mathcal F\cap D\ne\varnothing$ for every $D\in\mathcal A$.
+
+Write $<$ for $<_S$ and $\treeht$ for $\treeht_S$. A ladder edge
+from $s$ to $a<s$ \emph{crosses} $v$ if $a<v<s$. There is no node
+strictly between a successor node and its immediate predecessor.
+Thus \eqref{m:eq:star} requires only finitely many distinct lower
+nodes of ladder edges crossing each $v$. We shall impose this
+requirement on extensions of conditions.
+
+For an edge between $(s,n)$ and $(t,m)$, call the greater of $s,t$
+its \emph{top}. For a horizontal edge this is their common node.
+A condition $p\in\PP$ consists of the following objects.
+
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.9em]
+\item \emph{Original vertices.}
+The map $f_p$ is injective and satisfies
+\[
+ \dom(f_p)\in[S\times\omega]^{<\omega},\qquad
+ f_p(s,n)\in M_s\subseteq V(G)\quad((s,n)\in\dom(f_p)).
+\]
+
+\item \emph{Ladders and edges.}
+For each limit node $s$ we have a finite sequence
+$(\ell^p_n(s))_{n<m_p(s)}$ with
+\[
+ \begin{aligned}
+ &\ell^p_i(s)<\ell^p_j(s)<s &&(i<j<m_p(s)),\\
+ &\ell^p_n(s)<s,\quad (s,n),(\ell^p_n(s),n)\in\dom(f_p)
+                                      &&(n<m_p(s)).
+ \end{aligned}
+\]
+Only finitely many sequences are nonempty. Set $m_p(s)=0$ for
+every nonlimit node and every limit node with empty sequence.
+
+The set $E_p$ consists of the following edges of
+Definition~\ref{d:def:inflation} with both endpoints in $\dom(f_p)$.
+\[
+ \begin{array}{ll}
+ (s,n)(s,n+1)                 & (s\in S,\ n<\omega),\\
+ (s,n)(\pred(s),n)            & (s\text{ a successor node},\ n<\omega),\\
+ (s,n)(\ell^p_n(s),n)         & (s\text{ a limit node},\ n<m_p(s)).
+ \end{array}
+\]
+In particular every entry of a sequence gives an edge of $E_p$.
+
+\item \emph{Replacement paths.}
+For each unordered edge $e=\{a,b\}\in E_p$ we have a path subgraph
+$P^p_e$ of $G$ of positive length with endpoints $f_p(a),f_p(b)$.
+We require
+\[
+ \begin{aligned}
+ (P^p_e)^\circ\cap\ran(f_p)&=\varnothing &&(e\in E_p),\\
+ (P^p_e)^\circ\cap(P^p_{e'})^\circ&=\varnothing &&(e,e'\in E_p,\ e\ne e').
+ \end{aligned}
+\]
+If the top of $e$ is $s$, we also require
+\[
+ \begin{array}{ll}
+ V(P^p_e)\subseteq B_\alpha
+     &\text{for a horizontal edge at }s\in S^\alpha,\\
+ V(P^p_e)\subseteq B_\gamma\cup B_{\gamma+1}
+     &\text{for a successor edge at }s\in S^{\gamma+1},\\
+ V(P^p_e)\setminus\{f_p(\ell^p_n(s),n)\}\subseteq B_\alpha
+     &\text{for the }n\text{th ladder edge at }s\in S^\alpha.
+ \end{array}
+\]
+\end{enumerate}
+
+Put
+\[
+ T_p=\{s\in S:(s,n)\in\dom(f_p)\text{ for some }n<\omega\},
+ \qquad
+ W_p=\ran(f_p)\cup\bigcup_{e\in E_p}V(P^p_e).
+\]
+Writing $d=|\dom(f_p)|$, we have
+\[
+ \begin{aligned}
+ |T_p|&\le d,\qquad |E_p|\le\binom d2,\\
+ |W_p|&\le d+|E_p|\cdot\sup_{e\in E_p}|V(P^p_e)|<\aleph_0.
+ \end{aligned}
+\]
+For $n<m_p(s)$, both $s$ and $\ell_n^p(s)$ belong to $T_p$. For
+$v\in T_p$ set
+\begin{equation}\label{m:eq:crossings}
+ F_p(v)=\{\ell_n^p(s):s\in T_p,\ n<m_p(s),\ \ell_n^p(s)<v<s\}.
+\end{equation}
+Then $F_p(v)\subseteq\{a\in T_p:a<v\}$, so $|F_p(v)|\le |T_p|$.
+
+We put $q\le p$ if all of the following hold.
+\begin{align*}
+ f_p&\subseteq f_q,\\
+ m_p(s)&\le m_q(s) &&(s\in S),\\
+ \ell_n^q(s)&=\ell_n^p(s) &&(s\in S,\ n<m_p(s)),\\
+ P^q_e&=P^p_e &&(e\in E_p),
+\end{align*}
+and
+\begin{equation}\label{m:eq:preserve}
+ F_q(v)=F_p(v)\qquad(v\in T_p).
+\end{equation}
+The first three requirements give $T_p\subseteq T_q$ and
+$E_p\subseteq E_q$. A new ladder edge can cross a node $v\in T_p$
+only if its lower node already belongs to $F_p(v)$. At each
+$v\in T_q\setminus T_p$, formula \eqref{m:eq:crossings} uses all
+sequences of $q$, including the entries inherited from $p$.
+
+The relation is reflexive. If $q\le p\le q$, the functions and
+sequences agree. Hence $E_p=E_q$, and the paths agree on this set.
+Thus $p=q$. For $r\le q\le p$ we have
+\[
+ f_p\subseteq f_q\subseteq f_r,\qquad T_p\subseteq T_q\subseteq T_r,
+ \qquad E_p\subseteq E_q\subseteq E_r.
+\]
+Each sequence of $p$ is an initial segment of the corresponding
+sequence of $q$, hence of $r$. Also
+\[
+ P^r_e=P^q_e=P^p_e\quad(e\in E_p),\qquad
+ F_r(v)=F_q(v)=F_p(v)\quad(v\in T_p).
+\]
+Thus $r\le p$. The empty function with all sequences empty and no
+paths is a condition, so $\PP\ne\varnothing$.
+
+A family of conditions is \emph{centered} if every finite subfamily
+has a common extension. An order is \emph{$\sigma$-centered} if it is
+a countable union of centered families.
+
+\begin{lemma}\label{m:lem:ccc}
+The order $\PP$ is $\sigma$-centered. In particular, $\PP$ is ccc.
+\end{lemma}
+
+\begin{proof}
+For $p\in\PP$ put $H_p=h[T_p]\subseteq\omega$ and
+\begin{align*}
+ I_p={}&\bigcup_{s\in T_p}\{\treeht(s),\treeht(s)+1\}\\
+       &{}\cup\bigcup_{s\,:\,m_p(s)>0}
+           \{\treeht(v):v<s,\ h(v)\in H_p\}.
+\end{align*}
+The first line includes the height of the top of a successor edge
+as soon as either endpoint is assigned. The second line will let
+us compare the sets in \eqref{m:eq:crossings}. Since $h$ is injective
+on the predecessors of each $s$,
+\[
+ |\{v<s:h(v)\in H_p\}|\le |H_p|\le |T_p|,\qquad
+ |I_p|\le 2|T_p|+|T_p|\cdot |H_p|<\aleph_0.
+\]
+
+For $\delta\in I_p$, let $A_p(\delta)$ be the triple consisting of
+the following three collections.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.5em]
+\item The restriction $f_p\restrict(S^\delta\times\omega)$.
+\item The nonempty sequences at nodes $s\in S^\delta$, each paired
+with its node $s$, and all pairs $(e,P^p_e)$ for which $e\in E_p$
+has its top in $S^\delta$.
+\item The pairs $(v,F_p(v))$ for $v\in T_p\cap S^\delta$.
+\end{enumerate}
+For fixed $\delta<\omega_1$ we have
+\[
+ \begin{aligned}
+ |S^{<\delta+1}|&=\left|\bigcup_{\gamma\le\delta}S^\gamma\right|
+                  \le|\delta+1|\cdot\aleph_0\le\aleph_0,\\
+ |B_\delta|&\le|X_{\delta+1}|\le\aleph_0.
+ \end{aligned}
+\]
+In (a) the graph of the function is a finite subset of
+$(S^\delta\times\omega)\times B_\delta$. In (b) the sequences have
+terms in $S^{<\delta+1}$ and the edges have endpoints in
+$S^{<\delta+1}\times\omega$. Each path lies in $X_{\delta+1}$
+by the location requirements. In (c) we have
+$F_p(v)\in[S^{<\delta}]^{<\omega}$. For every countable set $Y$,
+\[
+ |[Y]^{<\omega}|\le\left|\bigcup_{k<\omega}Y^k\right|
+                   \le\aleph_0\cdot\aleph_0=\aleph_0.
+\]
+The union is the set of finite sequences in $Y$ and contains every
+finite path on $Y$. Each collection is finite,
+so
+\[
+ |\{A_p(\delta):p\in\PP,\ \delta\in I_p\}|\le\aleph_0^3=\aleph_0.
+\]
+
+Let $\mathcal E$ be a nonempty finite family of conditions. Suppose
+that for all $p,q\in\mathcal E$,
+\begin{equation}\label{m:eq:agreement}
+ H_p=H_q,\qquad A_p(\delta)=A_q(\delta)\quad(\delta\in I_p\cap I_q).
+\end{equation}
+We construct a common extension $r$. Put
+\[
+ f_r=\bigcup_{p\in\mathcal E}f_p.
+\]
+If $(s,n)\in\dom(f_p)\cap\dom(f_q)$, then
+$\treeht(s)\in I_p\cap I_q$. Part (a) gives
+$f_p(s,n)=f_q(s,n)$, so $f_r$ is a function. To check injectivity,
+suppose $f_p(s,n)=f_q(t,m)$. Then
+\[
+ f_p(s,n)\in B_{\treeht(s)}\cap B_{\treeht(t)}
+ \quad\Longrightarrow\quad
+ \treeht(s)=\treeht(t)=\delta\in I_p\cap I_q.
+\]
+By (a), $(t,m)\in\dom(f_p)$ and
+$f_p(t,m)=f_q(t,m)=f_p(s,n)$. Injectivity of $f_p$ gives
+$(s,n)=(t,m)$. Moreover,
+\[
+ |\dom(f_r)|\le|\mathcal E|\cdot
+     \sup_{p\in\mathcal E}|\dom(f_p)|<\aleph_0,\qquad
+ T_r=\bigcup_{p\in\mathcal E}T_p.
+\]
+Each assignment in $f_r$ comes from some $f_p$, so $f_r(s,n)\in M_s$.
+
+For $s\in T_r$, take the sequence at $s$ from any $p\in\mathcal E$
+with $s\in T_p$. If also $s\in T_q$, then
+$\treeht(s)\in I_p\cap I_q$. By (b) either both sequences are
+empty or both are the same nonempty sequence. At $s\notin T_r$
+take the empty sequence. For $n<m_r(s)$, the chosen $p$ gives
+\[
+ \ell_n^r(s)=\ell_n^p(s),\qquad
+ (s,n),(\ell_n^r(s),n)\in\dom(f_p)\subseteq\dom(f_r).
+\]
+These sequences extend all sequences of all members of $\mathcal E$.
+
+We claim that
+\[
+ E_r=\bigcup_{p\in\mathcal E}E_p.
+\]
+The inclusion $\supseteq$ follows from the functions and sequences
+just defined. For $\subseteq$, each ladder edge comes from the
+condition supplying its sequence. Consider a horizontal edge with
+$(s,n)\in\dom(f_p)$ and $(s,n+1)\in\dom(f_q)$. By (a) at
+$\treeht(s)\in I_p\cap I_q$, both endpoints lie in $\dom(f_p)$,
+so the edge lies in $E_p$. For a successor edge, suppose that
+\[
+ (s,n)\in\dom(f_p),\quad (\pred(s),n)\in\dom(f_q),\quad
+ \treeht(s)=\gamma+1.
+\]
+By the first line in the definition of $I_q$,
+\[
+ \gamma+1=\treeht(\pred(s))+1\in I_q,\qquad
+ \gamma+1=\treeht(s)\in I_p.
+\]
+Part (a) gives $(s,n)\in\dom(f_q)$. Thus the edge lies in $E_q$.
+
+For each $e\in E_r$, take $P^r_e=P^p_e$ from any $p\in\mathcal E$
+with $e\in E_p$. If $e\in E_p\cap E_q$ and $s$ is its top, then
+$s\in T_p\cap T_q$. Part (b) at $\treeht(s)$ gives $P^p_e=P^q_e$.
+Hence the path is well defined. It has the required endpoints
+and lies in the required layers.
+
+We check disjointness across conditions. By the location of the
+paths, every layer containing a vertex of $P^p_e$ also contains
+one of its endpoints. Hence for each $p\in\mathcal E$,
+\[
+ W_p\subseteq\bigcup_{s\in T_p} B_{\treeht(s)}.
+\]
+Let $w\in(P^p_e)^\circ\cap W_q$ for $p,q\in\mathcal E$. The layers
+are disjoint, so there is a unique $\delta$ with $w\in B_\delta$.
+The last inclusion gives $s\in T_p$ and $t\in T_q$ with
+$\treeht(s)=\treeht(t)=\delta$. Thus
+\[
+ \{\delta,\delta+1\}\subseteq I_p\cap I_q.
+\]
+Let $u$ be the top of $e$. For a horizontal or ladder edge, the
+interior lies in $B_{\treeht(u)}$, so $\treeht(u)=\delta$. For a
+successor edge with $\treeht(u)=\gamma+1$ we have
+\[
+ \delta\in\{\gamma,\gamma+1\}
+ \quad\Longrightarrow\quad \treeht(u)\in\{\delta,\delta+1\}.
+\]
+In all cases $\treeht(u)\in I_p\cap I_q$. By (b),
+$e\in E_q$ and $P^p_e=P^q_e$. Applying the disjointness conditions
+in $q$ now gives
+\[
+ w\notin\ran(f_q),\qquad
+ w\notin(P^q_{e'})^\circ\quad(e'\in E_q\setminus\{e\}).
+\]
+Since $q$ was arbitrary, $\ran(f_r)=\bigcup_{q\in\mathcal E}\ran(f_q)$
+and $E_r=\bigcup_{q\in\mathcal E}E_q$, we obtain
+\[
+ (P^r_e)^\circ\cap\ran(f_r)=\varnothing,\qquad
+ (P^r_e)^\circ\cap(P^r_{e'})^\circ=\varnothing
+ \quad(e,e'\in E_r,\ e\ne e').
+\]
+Thus $r\in\PP$.
+
+Fix $q\in\mathcal E$ and $v\in T_q$. All sequences of $q$ occur
+in $r$, so $F_q(v)\subseteq F_r(v)$. For $a\in F_r(v)$, choose
+$p\in\mathcal E$, $s\in T_p$ and $n<m_p(s)$ with
+\[
+ a=\ell_n^p(s)<v<s.
+\]
+Now $h(v)\in H_q=H_p$ and $m_p(s)>0$. By the second line defining
+$I_p$ and the first line defining $I_q$,
+\[
+ \treeht(v)\in I_p\cap I_q.
+\]
+Part (a) gives $v\in T_p$, since $q$ assigns a value to some
+$(v,i)$. By (c), $a\in F_p(v)=F_q(v)$. Hence
+\[
+ F_r(v)=F_q(v)\quad(v\in T_q).
+\]
+This proves \eqref{m:eq:preserve}, so $r\le q$ for every $q\in\mathcal E$.
+
+It remains to cover $\PP$ by countably many families satisfying
+\eqref{m:eq:agreement}. For each $\delta<\omega_1$ fix an injection
+\[
+ j_\delta:\{A_p(\delta):p\in\PP,\ \delta\in I_p\}\longrightarrow\omega.
+\]
+Choose distinct binary sequences $r_\delta\in 2^\omega$ by recursion
+on $\delta<\omega_1$. At each step we can take
+\[
+ r_\delta\in 2^\omega\setminus\{r_\eta:\eta<\delta\},
+ \qquad |\delta|\le\aleph_0<2^{\aleph_0}.
+\]
+
+For each $p$ let $k_p$ be the least $k<\omega$ for which the strings
+$r_\delta\restrict k$, $\delta\in I_p$, are pairwise distinct.
+If $|I_p|\le 1$, then $k_p=0$. Otherwise, for each $\delta<\eta$
+in $I_p$, take
+\[
+ i_{\delta,\eta}=\min\{i<\omega:r_\delta(i)\ne r_\eta(i)\}.
+\]
+The minimum exists since $r_\delta\ne r_\eta$. The finite set of
+these indices has a maximum, and
+$k=1+\max_{\delta<\eta\text{ in }I_p}i_{\delta,\eta}$ separates all
+the strings. Assign to $p$ the triple
+\[
+ \left(H_p,\ k_p,\
+   \{(r_\delta\restrict k_p,\,j_\delta(A_p(\delta))):\delta\in I_p\}
+ \right).
+\]
+We have
+\[
+ \aleph_0\le|2^{<\omega}|
+ =\left|\bigcup_{k<\omega}\{0,1\}^k\right|
+ \le\aleph_0\cdot\aleph_0=\aleph_0.
+\]
+Hence the number of possible triples is at most
+\[
+ |[\omega]^{<\omega}|\cdot|\omega|\cdot
+ |[2^{<\omega}\times\omega]^{<\omega}|=\aleph_0.
+\]
+Suppose $p$ and $q$ have the same triple. Then $H_p=H_q$ and
+$k_p=k_q=k$. For $\delta\in I_p\cap I_q$, the string
+$r_\delta\restrict k$ occurs exactly once as a first coordinate
+in each of the two equal sets of pairs. Thus
+\[
+ j_\delta(A_p(\delta))=j_\delta(A_q(\delta))
+ \quad\Longrightarrow\quad A_p(\delta)=A_q(\delta).
+\]
+This is \eqref{m:eq:agreement}. Hence the conditions with any one
+triple form a centered family. These families cover $\PP$, so
+$\PP$ is $\sigma$-centered. An uncountable subset of $\PP$ has
+two distinct members in one family. They are compatible, proving
+the ccc.
+\end{proof}
+
+\begin{lemma}\label{m:lem:dense}
+The following subsets of $\PP$ are dense for all indicated parameters.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For $(s,n)\in S\times\omega$,
+\[
+ \{p\in\PP:(s,n)\in\dom(f_p)\}.
+\]
+\item For a limit node $s\in S^\alpha$ and $\xi<\alpha$,
+\[
+ \{p\in\PP:\treeht(\ell_n^p(s))>\xi\text{ for some }n<m_p(s)\}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Both constructions will leave some horizontal and successor edges
+without paths. We first show how to choose these paths. Suppose
+we have extended $f_p$ to a finite injection $g$ with $g(t,i)\in M_t$
+and all new images outside $W_p$. Keep all paths of $p$ and suppose
+we have chosen paths for any new ladder edges. Let $\mathcal P$
+be the set of paths chosen so far. Assume they lie in the required
+layers and satisfy
+\[
+ P^\circ\cap\ran(g)=\varnothing\quad(P\in\mathcal P),\qquad
+ P^\circ\cap Q^\circ=\varnothing\quad(P,Q\in\mathcal P,\ P\ne Q).
+\]
+We verify these assumptions in (1) and (2).
+
+List the remaining required edges as $e_i$ for $i<k$, where
+$k\le\binom{|\dom(g)|}{2}<\aleph_0$. Start with
+\[
+ W_0=\ran(g)\cup\bigcup_{P\in\mathcal P}V(P),\qquad
+ |W_0|\le|\dom(g)|+|\mathcal P|\cdot
+             \sup_{P\in\mathcal P}|V(P)|<\aleph_0.
+\]
+Given $W_i$, let $x,y$ be the images under $g$ of the endpoints
+of $e_i$. They are distinct by injectivity. Put
+$Z_i=W_i\setminus\{x,y\}$.
+If $e_i$ is horizontal at $t\in S^\alpha$, then
+$x,y\in M_t\setminus Z_i$. Lemma~\ref{m:lem:neighbors}(ii) gives
+an $x$--$y$ path $P_i$ in $G[B_\alpha\setminus Z_i]$.
+If $e_i$ is a successor edge at $t\in S^{\gamma+1}$, take $x$ to be
+the upper image. Then
+\[
+ x\in M_t\setminus Z_i,\qquad y\in M_{\pred(t)}\setminus Z_i.
+\]
+Lemma~\ref{m:lem:descent}(ii) gives an $x$--$y$ path $P_i$ in
+$G[(B_\gamma\cup B_{\gamma+1})\setminus Z_i]$. In both cases
+\[
+ V(P_i)\cap W_i=\{x,y\},\qquad P_i^\circ\cap W_i=\varnothing.
+\]
+Define
+\[
+ W_{i+1}=W_i\cup V(P_i),\qquad
+ |W_{i+1}|\le|W_i|+|V(P_i)|<\aleph_0.
+\]
+Each $P_i$ has positive length. Its interior avoids $\ran(g)$,
+all paths of $\mathcal P$ and all $P_j$ with $j<i$. Thus the
+construction gives all the required paths.
+
+For (1), fix $p\in\PP$ and $(s,n)\in S\times\omega$. If
+$(s,n)\in\dom(f_p)$, take $q=p$. Otherwise
+$|W_p|<\aleph_0=|M_s|$, so choose $x\in M_s\setminus W_p$. Set
+\[
+ f_q=f_p\cup\{((s,n),x)\}.
+\]
+Since $x\notin W_p$, we have
+\[
+ x\notin\ran(f_p),\qquad x\notin V(P^p_e)\quad(e\in E_p).
+\]
+Thus $f_q$ is injective and all old interiors avoid $\ran(f_q)$.
+Keep every sequence and path of $p$. There are no new ladder edges.
+Use the preceding construction with $g=f_q$ for the remaining
+edges. Formula \eqref{m:eq:crossings} gives
+\[
+ F_q(v)=F_p(v)\quad(v\in T_p),
+\]
+since the sequences are unchanged. Thus $q\le p$ and
+$(s,n)\in\dom(f_q)$.
+
+For (2), fix $p\in\PP$, a limit node $s\in S^\alpha$ and
+$\xi<\alpha$. Put $n=m_p(s)$. By the construction in (1) we can
+choose $p'\le p$ with
+\[
+ (s,n)\in\dom(f_{p'}),\qquad
+ x=f_{p'}(s,n)\in M_s,\qquad m_{p'}(s)=m_p(s)=n.
+\]
+This choice leaves the sequences of $p$ unchanged.
+Set
+\[
+ \beta=\max\bigl(\{\xi\}\cup
+       \{\treeht(v):v\in T_{p'},\ \treeht(v)<\alpha\}\bigr)+1.
+\]
+The set inside the maximum is a nonempty finite subset of $\alpha$.
+Since $\alpha$ is a limit, we have
+\begin{equation*}
+ \xi<\beta<\alpha,\qquad
+ v\in T_{p'},\ \treeht(v)<\alpha\ \Longrightarrow\ \treeht(v)<\beta.
+\end{equation*}
+Apply Lemma~\ref{m:lem:descent}(i) to $x$, $\beta$ and the finite
+set $Z=W_{p'}\setminus\{x\}$. We obtain
+\[
+ \beta\le\delta<\alpha,\qquad a=s\restrict\delta,\qquad
+ w\in M_a\subseteq B_\delta
+\]
+and an $x$--$w$ path $P$ in $G-Z$ with
+$V(P)\setminus\{w\}\subseteq B_\alpha$. For $i<n$,
+\[
+ \ell_i^{p'}(s)\in T_{p'},\qquad
+ \treeht(\ell_i^{p'}(s))<\beta\le\delta=\treeht(a).
+\]
+Both nodes are predecessors of $s$, so $\ell_i^{p'}(s)<a<s$.
+Moreover,
+\[
+ T_{p'}\cap S^\delta=\varnothing,\quad
+ (a,n)\notin\dom(f_{p'}),\quad
+ w\ne x,\quad V(P)\cap W_{p'}=\{x\}.
+\]
+Indeed, no height of $T_{p'}$ lies in $[\beta,\alpha)$, the layers
+$B_\delta$ and $B_\alpha$ are disjoint, and $P$ avoids $Z$.
+
+Define $q$ by keeping all assignments, entries and paths of $p'$
+and adding
+\[
+ \begin{aligned}
+ f_q&=f_{p'}\cup\{((a,n),w)\},\\
+ m_q(s)&=n+1,\qquad \ell_n^q(s)=a,\\
+ P^q_e&=P\qquad\bigl(e=(s,n)(a,n)\bigr).
+ \end{aligned}
+\]
+The other sequences remain unchanged. We have $w\notin W_{p'}$,
+so $f_q$ is injective and the old interiors avoid its range.
+The path $P$ has positive length, lies in the required layers and
+satisfies
+\[
+ P^\circ\cap W_{p'}=\varnothing,\qquad
+ P^\circ\cap\{w\}=\varnothing.
+\]
+Thus its interior avoids all old paths and all of $\ran(f_q)$.
+Use the initial construction with $g=f_q$ to supply the remaining
+horizontal and successor paths.
+
+If the new ladder edge crossed a node $v\in T_{p'}$, we would have
+\[
+ \beta\le\delta=\treeht(a)<\treeht(v)<\alpha,\qquad
+ \treeht(v)<\beta,
+\]
+a contradiction. Hence $F_q(v)=F_{p'}(v)$ for every $v\in T_{p'}$.
+We obtain $q\le p'\le p$ and
+\[
+ n<m_q(s),\qquad \treeht(\ell_n^q(s))=\delta\ge\beta>\xi.
+\]
+This proves (2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{m:thm:main}]
+The levels of $S$ are nonempty, countable and pairwise disjoint.
+Thus
+\[
+ \aleph_1\le |S|=\left|\bigcup_{\alpha<\omega_1}S^\alpha\right|
+ \le\aleph_1\cdot\aleph_0=\aleph_1.
+\]
+The total number of dense sets in Lemma~\ref{m:lem:dense} is at most
+\[
+ \begin{aligned}
+ &|S\times\omega|+
+ \left|\bigcup_{\substack{s\in S\\s\text{ a limit node}}}
+             (\{s\}\times\treeht(s))\right|\\
+ &\qquad\le\aleph_1\cdot\aleph_0+\aleph_1\cdot\aleph_0=\aleph_1.
+ \end{aligned}
+\]
+Indeed, $\treeht(s)<\omega_1$ for each $s\in S$. The order $\PP$
+is nonempty and ccc by Lemma~\ref{m:lem:ccc}. By $\MA$ there is
+a filter $\mathcal F$ meeting all these dense sets.
+
+For $p_0,\ldots,p_k\in\mathcal F$, take $r_0=p_0$. Given $r_i$
+with $i<k$, choose $r_{i+1}\in\mathcal F$ with
+$r_{i+1}\le r_i,p_{i+1}$. Then $r_k\le p_i$ for all $i\le k$.
+We shall use these common extensions to take unions.
+
+Set
+\[
+ f=\bigcup_{p\in\mathcal F}f_p.
+\]
+Given $p,q\in\mathcal F$, choose $r\in\mathcal F$ with $r\le p,q$.
+For $a\in\dom(f_p)$ and $b\in\dom(f_q)$, we have
+\[
+ \begin{aligned}
+ a=b&\ \Longrightarrow\ f_p(a)=f_r(a)=f_r(b)=f_q(b),\\
+ f_p(a)=f_q(b)&\ \Longrightarrow\ f_r(a)=f_r(b)
+                              \ \Longrightarrow\ a=b.
+ \end{aligned}
+\]
+Thus $f$ is an injection. By Lemma~\ref{m:lem:dense}(1),
+\[
+ \dom(f)=\bigcup_{p\in\mathcal F}\dom(f_p)=S\times\omega,
+ \qquad f(s,n)\in M_s.
+\]
+
+Fix a limit node $s\in S^\alpha$. The union of the sequences
+at $s$ has domain $\bigcup_{p\in\mathcal F}m_p(s)$, an initial
+segment of $\omega$. Write $\ell_n(s)=\ell_n^p(s)$ whenever
+$p\in\mathcal F$ and $n<m_p(s)$. For $p,q\in\mathcal F$ and
+$r\in\mathcal F$ with $r\le p,q$ we have
+\[
+ n<\min\{m_p(s),m_q(s)\}
+ \ \Longrightarrow\ \ell_n^p(s)=\ell_n^r(s)=\ell_n^q(s).
+\]
+Thus each $\ell_n(s)$ is well defined. For $i<j$ in the domain,
+choose $p\in\mathcal F$ with $j<m_p(s)$. Then
+\[
+ \ell_i(s)=\ell_i^p(s)<\ell_j^p(s)=\ell_j(s)<s.
+\]
+By Lemma~\ref{m:lem:dense}(2),
+\[
+ \forall\xi<\alpha\ \exists p\in\mathcal F\ \exists n<m_p(s)
+ \quad \xi<\treeht(\ell_n(s))<\alpha.
+\]
+The domain is nonempty by taking $\xi=0$. If $j$ were its last index, then
+\[
+ \treeht(\ell_i(s))\le\treeht(\ell_j(s))\quad(i\le j),
+\]
+contrary to the preceding statement with $\xi=\treeht(\ell_j(s))$. Hence $\bigcup_{p\in\mathcal F}m_p(s)=\omega$. For each
+$v<s$, taking $\xi=\treeht(v)$ gives an $n$ with
+$v<\ell_n(s)<s$. Thus the sequence is cofinal. Define $A$ by
+\[
+ \begin{aligned}
+ V(A)&=S,\\
+ E(A)&=\{s\pred(s):s\text{ a successor node}\}\\
+     &\quad{}\cup\{s\ell_n(s):s\text{ a limit node},\ n<\omega\}.
+ \end{aligned}
+\]
+This is a sparse $S$-graph.
+
+To verify \eqref{m:eq:star}, fix $v\in S$. By
+Lemma~\ref{m:lem:dense}(1), choose $p\in\mathcal F$ with
+$(v,0)\in\dom(f_p)$. Put
+\[
+ F_v=F_p(v)\subseteq\{a\in T_p:a<v\},\qquad |F_v|\le |T_p|<\aleph_0.
+\]
+Suppose $a<v<s$ and $as\in E(A)$. A predecessor edge cannot
+cross $v$, so $a=\ell_n(s)$ for some $n<\omega$. Choose
+$q\in\mathcal F$ with $n<m_q(s)$ and $r\in\mathcal F$ with $r\le p,q$.
+Then
+\[
+ a=\ell_n^q(s)=\ell_n^r(s)<v<s
+ \quad\Longrightarrow\quad a\in F_r(v)=F_p(v)=F_v.
+\]
+Here $F_r(v)=F_p(v)$ by \eqref{m:eq:preserve}
+since $v\in T_p$. Thus the same finite set works for every edge
+crossing $v$.
+
+We next show that
+\[
+ E(\Infl A)=\bigcup_{p\in\mathcal F} E_p.
+\]
+Each edge of $E_p$ belongs to $E(\Infl A)$, since the ladder
+entries of $p$ occur at the same indices in $A$. Conversely, let
+$e=\{a,b\}$ be a horizontal or successor edge of $\Infl A$. Take
+$p,q\in\mathcal F$ with $a\in\dom(f_p)$ and $b\in\dom(f_q)$.
+For $r\in\mathcal F$ with $r\le p,q$ we have
+$\{a,b\}\subseteq\dom(f_r)$, so $e\in E_r$. For a ladder edge
+$e=(s,n)(\ell_n(s),n)$ take $p\in\mathcal F$ with $n<m_p(s)$. Then
+\[
+ e=(s,n)(\ell_n^p(s),n)\in E_p.
+\]
+
+For $e\in E_p$ with $p\in\mathcal F$, put $P_e=P_e^p$. If
+$e\in E_p\cap E_q$ for $p,q\in\mathcal F$, a common extension
+$r\in\mathcal F$ gives $P_e^p=P_e^r=P_e^q$. Thus the path is
+well defined and has endpoints $f(a),f(b)$ for $e=\{a,b\}$.
+For distinct $e\in E_p$ and $e'\in E_q$, such an $r$ gives
+\[
+ P_e^\circ\cap P_{e'}^\circ=(P_e^r)^\circ\cap(P_{e'}^r)^\circ
+ =\varnothing.
+\]
+For $e\in E_p$ and any $a\in\dom(f_q)$, we also have
+\[
+ f(a)=f_q(a)=f_r(a)\notin(P_e^r)^\circ=P_e^\circ.
+\]
+Therefore $P_e^\circ\cap\ran(f)=\varnothing$. The subgraph $J$ of
+$G$ given by
+\[
+ V(J)=\ran(f)\cup\bigcup_{e\in E(\Infl A)}P_e^\circ,\qquad
+ E(J)=\bigcup_{e\in E(\Infl A)}E(P_e)
+\]
+is a subdivision of $\Infl A$.
+
+Every vertex of $J-\ran(f)$ belongs to the interior of exactly one
+path $P_e$. Every edge of $J-\ran(f)$ has both endpoints in the
+same such interior. Thus each component $C$ of $J-\ran(f)$ satisfies
+\[
+ C\subseteq P_e^\circ\text{ for some }e,\qquad
+ |C|\le |P_e^\circ|<\aleph_0.
+\]
+If a ray $R$ of $J$ met $\ran(f)$ only finitely often, a tail of
+$R$ would lie in one such finite component. Hence
+$|V(R)\cap\ran(f)|=\aleph_0$. For finite $Z\subseteq V(G)$ take
+a tail $R'$ of $R$ disjoint from $Z$. It still contains an original
+vertex $x=f(s,n)$. By \eqref{m:eq:end},
+\[
+ x\in M_s\setminus Z\ \Longrightarrow\ x\in K_G(\eps,Z)
+ \ \Longrightarrow\ V(R')\subseteq K_G(\eps,Z),
+\]
+where the last implication uses connectedness of $R'$ in $G-Z$.
+This holds for every finite $Z$, so $R\in\eps$.
+\end{proof}
+
+By Lemma~\ref{m:lem:ccc}, the restriction of $\MA$ to
+$\sigma$-centered partial orders suffices for
+Theorem~\ref{m:thm:main}.
+
+\section*{Use of artificial intelligence}
+
+ChatGPT (OpenAI) was used to help revise the text, expand proof details,
+and check the arguments. The author is responsible for the final text
+and all mathematical claims.
+
+\Needspace{8\baselineskip}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{GKMP} S. Geschke, J. Kurkofka, R. Melcher and M. Pitz,
+\emph{Halin's end degree conjecture},
+Israel J. Math. \textbf{253} (2023), 617--645.
+\href{https://doi.org/10.1007/s11856-022-2368-5}{doi:10.1007/s11856-022-2368-5}.
+Preprint \href{https://arxiv.org/abs/2010.10394v1}{arXiv:2010.10394v1}.
+
+\bibitem{AFM} L. Aurichi, G. Fernandes and P. Magalh\~aes J\'unior,
+\emph{Ray inflations of $\omega_1$-trees and ends of degree $\aleph_1$},
+11 August 2026.
+\href{https://arxiv.org/abs/2411.05241v2}{arXiv:2411.05241v2}.
+
+\end{thebibliography}
+\end{document}
